@@ -1,0 +1,515 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#lumina-ai-v2{--la2-bg:#04070f;--la2-navy:#081226;--la2-panel:rgba(13,25,52,.72);--la2-line:rgba(148,184,255,.16);--la2-text:#eef3ff;--la2-muted:#a7b6d4;--la2-gold:#f5b942;--la2-gold2:#ffd97a;--la2-cyan:#22d3ee;--la2-emerald:#34d399;--la2-red:#fb7185;--la2-disp:'Sora',system-ui,sans-serif;--la2-sans:'Inter',system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#10275c 0%,var(--la2-navy) 42%,var(--la2-bg) 100%);color:var(--la2-text);font-family:var(--la2-sans);line-height:1.6;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+#lumina-ai-v2 *,#lumina-ai-v2 *::before,#lumina-ai-v2 *::after{box-sizing:border-box}
+#lumina-ai-v2 h1,#lumina-ai-v2 h2,#lumina-ai-v2 h3{font-family:var(--la2-disp);line-height:1.12;margin:0}
+#lumina-ai-v2 p{margin:0}
+#lumina-ai-v2 a{color:var(--la2-cyan)}
+#lumina-ai-v2 a:focus-visible,#lumina-ai-v2 button:focus-visible,#lumina-ai-v2 input:focus-visible{outline:3px solid var(--la2-gold);outline-offset:3px;border-radius:6px}
+#lumina-ai-v2 .la2-wrap{max-width:1160px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+#lumina-ai-v2 .la2-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--la2-gold),var(--la2-cyan),var(--la2-emerald));z-index:9999}
+#lumina-ai-v2 #la2-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+#lumina-ai-v2 .la2-aurora{position:absolute;inset:-20% -10% auto;height:900px;pointer-events:none;z-index:0;background:radial-gradient(560px 320px at 18% 22%,rgba(34,211,238,.20),transparent 65%),radial-gradient(640px 360px at 82% 14%,rgba(245,185,66,.16),transparent 65%),radial-gradient(520px 300px at 55% 40%,rgba(52,211,153,.12),transparent 65%);filter:blur(8px);animation:la2-aurora 16s ease-in-out infinite alternate}
+@keyframes la2-aurora{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,3%,0) scale(1.06)}}
+/* header */
+#lumina-ai-v2 .la2-header{position:sticky;top:0;z-index:50;background:rgba(4,8,18,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--la2-line)}
+#lumina-ai-v2 .la2-header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;max-width:1160px;margin:0 auto}
+#lumina-ai-v2 .la2-logo{font-family:var(--la2-disp);font-weight:800;font-size:22px;letter-spacing:.02em;color:var(--la2-text);text-decoration:none}
+#lumina-ai-v2 .la2-logo span{color:var(--la2-gold)}
+#lumina-ai-v2 .la2-nav{display:flex;gap:22px;align-items:center}
+#lumina-ai-v2 .la2-nav a{color:var(--la2-muted);text-decoration:none;font-weight:600;font-size:15px}
+#lumina-ai-v2 .la2-nav a:hover{color:var(--la2-text)}
+@media(max-width:820px){#lumina-ai-v2 .la2-nav a.la2-navlink{display:none}}
+#lumina-ai-v2 .la2-btn{display:inline-block;background:linear-gradient(135deg,var(--la2-gold2),var(--la2-gold));color:#1a1205!important;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:16px;box-shadow:0 8px 30px rgba(245,185,66,.35);transition:transform .18s ease,box-shadow .18s ease}
+#lumina-ai-v2 .la2-btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(245,185,66,.45)}
+#lumina-ai-v2 .la2-btn-ghost{background:rgba(34,211,238,.08);color:var(--la2-cyan)!important;border:1px solid rgba(34,211,238,.45);box-shadow:none}
+/* hero */
+#lumina-ai-v2 .la2-hero{text-align:center;padding:64px 0 40px;position:relative}
+#lumina-ai-v2 .la2-eyebrow{display:inline-block;letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;font-weight:700;color:var(--la2-cyan);border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:7px 16px;background:rgba(34,211,238,.07)}
+#lumina-ai-v2 .la2-hero h1{font-size:clamp(34px,5.6vw,62px);font-weight:800;max-width:920px;margin:22px auto 18px}
+#lumina-ai-v2 .la2-hero h1 .la2-gold{color:var(--la2-gold)}
+#lumina-ai-v2 .la2-hero h1 .la2-cyan{color:var(--la2-cyan)}
+#lumina-ai-v2 .la2-sub{font-size:clamp(17px,2.2vw,20px);color:var(--la2-muted);max-width:800px;margin:0 auto}
+#lumina-ai-v2 .la2-sub strong{color:var(--la2-text)}
+#lumina-ai-v2 .la2-stage{position:relative;max-width:640px;margin:44px auto 10px;padding:18px}
+#lumina-ai-v2 .la2-stage::before{content:"";position:absolute;inset:-6% -14%;background:radial-gradient(closest-side,rgba(34,211,238,.28),rgba(245,185,66,.12) 55%,transparent 75%);filter:blur(18px);animation:la2-halo 4.5s ease-in-out infinite;z-index:0}
+@keyframes la2-halo{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+#lumina-ai-v2 #luna-live-widget{position:relative;z-index:2;background:var(--la2-panel);border:1px solid var(--la2-line);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(34,211,238,.08),0 0 60px rgba(34,211,238,.14)}
+#lumina-ai-v2 .la2-livebadge{position:absolute;z-index:3;top:-14px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:#0a1730;border:1px solid rgba(52,211,153,.55);color:#bbf7d0;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:7px 16px;white-space:nowrap}
+#lumina-ai-v2 .la2-livebadge i{width:9px;height:9px;border-radius:50%;background:var(--la2-emerald);animation:la2-pulse 1.6s ease-in-out infinite}
+@keyframes la2-pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}50%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+#lumina-ai-v2 .la2-float{position:absolute;z-index:3;background:rgba(10,22,46,.82);backdrop-filter:blur(12px);border:1px solid var(--la2-line);border-radius:16px;padding:13px 16px;text-align:left;box-shadow:0 18px 44px rgba(0,0,0,.5);max-width:250px;animation:la2-bob 5.5s ease-in-out infinite}
+#lumina-ai-v2 .la2-float b{display:block;font-family:var(--la2-disp);font-size:15.5px}
+#lumina-ai-v2 .la2-float span{color:var(--la2-muted);font-size:13.5px}
+#lumina-ai-v2 .la2-float .la2-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+#lumina-ai-v2 .la2-f1{left:-235px;top:9%}
+#lumina-ai-v2 .la2-f2{right:-235px;top:34%;animation-delay:1.4s}
+#lumina-ai-v2 .la2-f3{left:-225px;bottom:7%;animation-delay:2.6s}
+@keyframes la2-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:1180px){#lumina-ai-v2 .la2-float{display:none}}
+#lumina-ai-v2 .la2-floatrow{display:none}
+@media(max-width:1180px){#lumina-ai-v2 .la2-floatrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto 0;max-width:640px}
+#lumina-ai-v2 .la2-floatrow .la2-chip{background:rgba(10,22,46,.82);border:1px solid var(--la2-line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+#lumina-ai-v2 .la2-floatrow .la2-chip span{color:var(--la2-muted);font-weight:500}}
+#lumina-ai-v2 .la2-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:30px 0 12px}
+#lumina-ai-v2 .la2-micro{color:var(--la2-muted);font-size:14.5px}
+/* ticker */
+#lumina-ai-v2 .la2-ticker{border-top:1px solid var(--la2-line);border-bottom:1px solid var(--la2-line);background:rgba(8,18,38,.7);overflow:hidden;padding:13px 0;position:relative;z-index:2}
+#lumina-ai-v2 .la2-ticker-track{display:flex;gap:48px;width:max-content;animation:la2-tick 34s linear infinite;font-family:var(--la2-disp);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px;color:var(--la2-muted);white-space:nowrap}
+#lumina-ai-v2 .la2-ticker-track b{color:var(--la2-gold)}
+@keyframes la2-tick{to{transform:translateX(-50%)}}
+/* sections */
+#lumina-ai-v2 .la2-sec{padding:78px 0;position:relative;z-index:2}
+#lumina-ai-v2 .la2-sec h2{font-size:clamp(28px,4vw,42px);font-weight:800;text-align:center;max-width:840px;margin:0 auto 14px}
+#lumina-ai-v2 .la2-lead{text-align:center;color:var(--la2-muted);font-size:18px;max-width:760px;margin:0 auto 44px}
+#lumina-ai-v2 .la2-kicker{text-align:center;letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;font-weight:700;color:var(--la2-gold);margin-bottom:14px}
+#lumina-ai-v2 .la2-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+#lumina-ai-v2 .la2-reveal.la2-in{opacity:1;transform:none}
+/* stats */
+#lumina-ai-v2 .la2-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+#lumina-ai-v2 .la2-stat{background:var(--la2-panel);border:1px solid var(--la2-line);border-radius:18px;padding:28px 22px;text-align:center}
+#lumina-ai-v2 .la2-stat b{display:block;font-family:var(--la2-disp);font-size:44px;font-weight:800;color:var(--la2-gold);line-height:1.05}
+#lumina-ai-v2 .la2-stat:nth-child(2) b{color:var(--la2-cyan)}
+#lumina-ai-v2 .la2-stat:nth-child(3) b{color:var(--la2-emerald)}
+#lumina-ai-v2 .la2-stat:nth-child(4) b{color:var(--la2-gold2)}
+#lumina-ai-v2 .la2-stat span{color:var(--la2-muted);font-size:15px}
+/* race */
+#lumina-ai-v2 .la2-race{background:var(--la2-panel);border:1px solid var(--la2-line);border-radius:24px;padding:34px 30px;max-width:920px;margin:0 auto}
+#lumina-ai-v2 .la2-clockrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;text-align:center}
+#lumina-ai-v2 .la2-clock{width:132px;height:132px;border-radius:50%;border:3px solid rgba(34,211,238,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(34,211,238,.18),rgba(4,8,18,.6));box-shadow:0 0 44px rgba(34,211,238,.22)}
+#lumina-ai-v2 .la2-clock b{font-family:var(--la2-disp);font-size:38px;line-height:1;color:var(--la2-cyan)}
+#lumina-ai-v2 .la2-clock span{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--la2-muted)}
+#lumina-ai-v2 .la2-lane{margin:18px 0}
+#lumina-ai-v2 .la2-lane-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;margin-bottom:8px}
+#lumina-ai-v2 .la2-lane-head span{color:var(--la2-muted);font-weight:600}
+#lumina-ai-v2 .la2-track{height:16px;border-radius:999px;background:rgba(148,184,255,.12);overflow:hidden}
+#lumina-ai-v2 .la2-bar{height:100%;width:0;border-radius:999px}
+#lumina-ai-v2 .la2-bar-slow{background:linear-gradient(90deg,#7f1d3a,var(--la2-red))}
+#lumina-ai-v2 .la2-bar-fast{background:linear-gradient(90deg,var(--la2-cyan),var(--la2-emerald))}
+#lumina-ai-v2 .la2-race.la2-run .la2-bar-fast{width:100%;transition:width 3s cubic-bezier(.2,.8,.3,1)}
+#lumina-ai-v2 .la2-race.la2-run .la2-bar-slow{width:4%;transition:width 3s linear}
+#lumina-ai-v2 .la2-race-note{color:var(--la2-muted);font-size:14px;text-align:center;margin-top:20px}
+/* cards / journey */
+#lumina-ai-v2 .la2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+#lumina-ai-v2 .la2-card{background:var(--la2-panel);border:1px solid var(--la2-line);border-radius:20px;padding:28px 24px;transition:transform .2s ease,border-color .2s ease}
+#lumina-ai-v2 .la2-card:hover{transform:translateY(-4px);border-color:rgba(245,185,66,.45)}
+#lumina-ai-v2 .la2-card h3{font-size:20px;margin-bottom:10px}
+#lumina-ai-v2 .la2-card p{color:var(--la2-muted)}
+#lumina-ai-v2 .la2-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.35)}
+#lumina-ai-v2 .la2-journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;counter-reset:la2step}
+#lumina-ai-v2 .la2-step{background:var(--la2-panel);border:1px solid var(--la2-line);border-radius:20px;padding:26px 20px;position:relative}
+#lumina-ai-v2 .la2-step::before{counter-increment:la2step;content:counter(la2step);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-family:var(--la2-disp);font-weight:800;color:#1a1205;background:linear-gradient(135deg,var(--la2-gold2),var(--la2-gold));margin-bottom:15px}
+#lumina-ai-v2 .la2-step h3{font-size:18px;margin-bottom:8px}
+#lumina-ai-v2 .la2-step p{color:var(--la2-muted);font-size:15px}
+/* calculator */
+#lumina-ai-v2 .la2-calc{background:var(--la2-panel);border:1px solid rgba(245,185,66,.35);border-radius:24px;padding:34px 30px;max-width:920px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:34px}
+@media(max-width:820px){#lumina-ai-v2 .la2-calc{grid-template-columns:1fr}}
+#lumina-ai-v2 .la2-field{margin-bottom:22px}
+#lumina-ai-v2 .la2-field label{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:9px}
+#lumina-ai-v2 .la2-field label output{color:var(--la2-gold);font-family:var(--la2-disp)}
+#lumina-ai-v2 .la2-field input[type=range]{width:100%;accent-color:var(--la2-gold);height:28px}
+#lumina-ai-v2 .la2-calc-out{background:rgba(4,8,18,.55);border:1px solid var(--la2-line);border-radius:18px;padding:26px;text-align:center;align-self:center}
+#lumina-ai-v2 .la2-calc-out .la2-big{font-family:var(--la2-disp);font-size:clamp(36px,5vw,52px);font-weight:800;color:var(--la2-gold);line-height:1.05}
+#lumina-ai-v2 .la2-calc-out p{color:var(--la2-muted);font-size:14.5px;margin-top:10px}
+/* pricing */
+#lumina-ai-v2 .la2-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:900px;margin:0 auto;align-items:stretch}
+#lumina-ai-v2 .la2-plan{background:var(--la2-panel);border:1px solid var(--la2-line);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+#lumina-ai-v2 .la2-plan.la2-hot{border:2px solid var(--la2-gold);box-shadow:0 24px 60px rgba(245,185,66,.16);position:relative}
+#lumina-ai-v2 .la2-plan .la2-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--la2-gold2),var(--la2-gold));color:#1a1205;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 18px;white-space:nowrap}
+#lumina-ai-v2 .la2-plan h3{font-size:23px;margin-bottom:6px}
+#lumina-ai-v2 .la2-plan .la2-amt{font-family:var(--la2-disp);font-size:46px;font-weight:800;color:var(--la2-gold)}
+#lumina-ai-v2 .la2-plan .la2-amt small{font-size:16px;color:var(--la2-muted);font-weight:600}
+#lumina-ai-v2 .la2-plan ul{list-style:none;padding:0;margin:20px 0 28px;color:var(--la2-muted);flex:1}
+#lumina-ai-v2 .la2-plan li{padding:7px 0 7px 28px;position:relative}
+#lumina-ai-v2 .la2-plan li::before{content:"✓";position:absolute;left:0;color:var(--la2-emerald);font-weight:800}
+#lumina-ai-v2 .la2-plan .la2-btn{text-align:center}
+#lumina-ai-v2 .la2-pilot{max-width:900px;margin:24px auto 0;background:rgba(34,211,238,.06);border:1px dashed rgba(34,211,238,.45);border-radius:20px;padding:24px 28px;text-align:center;color:var(--la2-muted)}
+#lumina-ai-v2 .la2-pilot b{color:var(--la2-text)}
+#lumina-ai-v2 .la2-fine{text-align:center;color:var(--la2-muted);font-size:14px;max-width:780px;margin:30px auto 0}
+/* faq */
+#lumina-ai-v2 .la2-faq{max-width:820px;margin:0 auto}
+#lumina-ai-v2 .la2-faq-item{border:1px solid var(--la2-line);border-radius:16px;margin-bottom:12px;background:var(--la2-panel);overflow:hidden}
+#lumina-ai-v2 .la2-faq-q{width:100%;text-align:left;background:none;border:0;color:var(--la2-text);font-family:var(--la2-disp);font-weight:700;font-size:17px;padding:20px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+#lumina-ai-v2 .la2-faq-q .la2-plus{color:var(--la2-gold);font-size:24px;transition:transform .25s ease;flex:none}
+#lumina-ai-v2 .la2-faq-item.la2-open .la2-plus{transform:rotate(45deg)}
+#lumina-ai-v2 .la2-faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+#lumina-ai-v2 .la2-faq-a p{padding:0 22px 22px;color:var(--la2-muted)}
+/* cta/footer/dock */
+#lumina-ai-v2 .la2-final{text-align:center;background:radial-gradient(700px 380px at 50% 0%,rgba(245,185,66,.14),transparent 70%)}
+#lumina-ai-v2 .la2-contact{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+#lumina-ai-v2 .la2-footer{border-top:1px solid var(--la2-line);padding:38px 0 110px;text-align:center;color:var(--la2-muted);font-size:15px;position:relative;z-index:2;background:rgba(3,5,11,.7)}
+#lumina-ai-v2 .la2-footer b{color:var(--la2-text)}
+#lumina-ai-v2 .la2-footer a{color:var(--la2-muted)}
+#lumina-ai-v2 .la2-dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:9998;transition:transform .35s ease}
+#lumina-ai-v2 .la2-dock.la2-show{transform:translate(-50%,0)}
+#lumina-ai-v2 .la2-dock button{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--la2-gold2),var(--la2-gold));color:#1a1205;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:15px 28px;cursor:pointer;box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,217,122,.5);white-space:nowrap}
+#lumina-ai-v2 .la2-dock i{width:10px;height:10px;border-radius:50%;background:#059669;animation:la2-pulse 1.6s ease-in-out infinite}
+#lumina-ai-v2 .la2-top{position:fixed;right:18px;bottom:18px;z-index:9997;width:48px;height:48px;border-radius:50%;border:1px solid var(--la2-line);background:rgba(10,22,46,.9);color:var(--la2-text);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#lumina-ai-v2 .la2-top.la2-show{opacity:1;pointer-events:auto}
+@media(max-width:640px){#lumina-ai-v2 .la2-hero{padding-top:42px}#lumina-ai-v2 .la2-sec{padding:56px 0}#lumina-ai-v2 .la2-top{bottom:86px}}
+@media(prefers-reduced-motion:reduce){#lumina-ai-v2 *,#lumina-ai-v2 *::before,#lumina-ai-v2 *::after{animation:none!important;transition:none!important}#lumina-ai-v2 .la2-reveal{opacity:1;transform:none}#lumina-ai-v2 .la2-bar-fast{width:100%}#lumina-ai-v2 .la2-bar-slow{width:4%}}
+</style>
+<div id="lumina-ai-v2">
+<div class="la2-progress" id="la2-progress" aria-hidden="true"></div>
+<canvas id="la2-particles" aria-hidden="true"></canvas>
+<div class="la2-aurora" aria-hidden="true"></div>
+
+<header class="la2-header">
+  <div class="la2-header-in">
+    <a class="la2-logo" href="#la2-top">Lumina <span>AI</span></a>
+    <nav class="la2-nav" aria-label="Page">
+      <a class="la2-navlink" href="#la2-how">How it works</a>
+      <a class="la2-navlink" href="#la2-system">The system</a>
+      <a class="la2-navlink" href="#la2-pricing">Pricing</a>
+      <a class="la2-navlink" href="#la2-faq">FAQ</a>
+      <a class="la2-btn" href="https://api.leadconnectorhq.com/widget/bookings/lumina-demo-call" target="_blank" rel="noopener">Book a Demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="la2-top">
+<!-- HERO -->
+<section class="la2-hero">
+  <div class="la2-wrap">
+    <span class="la2-eyebrow">Speed to Lead™ by Lumina AI</span>
+    <h1>The lead that came in at 9:47 PM bought from <span class="la2-gold">the store that answered.</span></h1>
+    <p class="la2-sub">78% of buyers purchase from the business that responds first. Your next customer is raising their hand right now — on your website, your social pages, a marketplace, a missed call. <strong>Speed to Lead™ answers every lead in under 30 seconds</strong> — nights, weekends, holidays — and follows up until they book, so your team can focus on what humans do best: building relationships and closing deals.</p>
+
+    <div class="la2-stage" id="la2-luna-stage">
+      <span class="la2-livebadge"><i aria-hidden="true"></i> Luna Live™ — talk to her now</span>
+      <div class="la2-float la2-f1" aria-hidden="true"><b><span class="la2-dot" style="background:#34d399"></span>Lead answered</b><span>Under 30 seconds — 9:47 PM, after close</span></div>
+      <div class="la2-float la2-f2" aria-hidden="true"><b><span class="la2-dot" style="background:#22d3ee"></span>After-hours lead booked</b><span>Appointment set before your first coffee</span></div>
+      <div class="la2-float la2-f3" aria-hidden="true"><b><span class="la2-dot" style="background:#f5b942"></span>Follow-up chain running</b><span>Polite, persistent — stops the moment they reply</span></div>
+      <div id="luna-live-widget" class="llw-card">
+  <iframe src="https://luna-live-token.netlify.app/widget-ai.html" allow="microphone; camera; autoplay" style="width:100%;max-width:560px;height:660px;border:0;border-radius:16px;display:block;margin:0 auto" title="Luna Live"></iframe></div>
+    </div>
+    <div class="la2-floatrow" aria-hidden="true">
+      <span class="la2-chip">Lead answered <span>· under 30 seconds</span></span>
+      <span class="la2-chip">After-hours lead booked</span>
+      <span class="la2-chip">Follow-up chain running</span>
+    </div>
+
+    <div class="la2-ctas">
+      <a class="la2-btn" href="https://api.leadconnectorhq.com/widget/bookings/lumina-demo-call" target="_blank" rel="noopener">Book a Demo</a>
+      <a class="la2-btn la2-btn-ghost" href="tel:+16107728108">Call (610) 772-8108</a>
+    </div>
+    <p class="la2-micro">Built for independent and Buy Here Pay Here dealers. English and Spanish. Running whether your store is open or not.</p>
+  </div>
+</section>
+
+<div class="la2-ticker" aria-hidden="true"><div class="la2-ticker-track" id="la2-ticker-track">
+  <span>Answered in <b>under 30 seconds</b></span><span>Nights · Weekends · Holidays</span><span>Follow-up until booked</span><span>English &amp; Spanish</span><span>Dead lists reactivated</span><span>Reviews &amp; referrals</span><span>Automating systems, not people</span>
+</div></div>
+
+<!-- WHY SPEED WINS -->
+<section class="la2-sec">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">Why speed wins</p>
+    <h2 class="la2-reveal">Leads don't die from price. They die from silence.</h2>
+    <p class="la2-lead la2-reveal">Every unanswered lead is a buyer already shopping the next store. Speed to Lead™ closes the gap between "I'm interested" and a real conversation.</p>
+    <div class="la2-stats">
+      <div class="la2-stat la2-reveal"><b><span data-la2-count="30">0</span>s</b><span>or less to answer every lead, day or night</span></div>
+      <div class="la2-stat la2-reveal"><b>24/7</b><span>nights, weekends, and holidays covered</span></div>
+      <div class="la2-stat la2-reveal"><b><span data-la2-count="62">0</span>%</b><span>of calls to small and mid-size businesses go unanswered</span></div>
+      <div class="la2-stat la2-reveal"><b><span data-la2-count="78">0</span>%</b><span>of buyers go with the first responder</span></div>
+      <div class="la2-stat la2-reveal"><b><span data-la2-count="21">0</span>×</b><span>more likely to qualify — a lead answered in 5 minutes vs. one answered in 30</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RACE -->
+<section class="la2-sec" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">The 30-second race</p>
+    <h2 class="la2-reveal">Same lead. Two very different nights.</h2>
+    <p class="la2-lead la2-reveal">A buyer messages your store at 9:47 PM. Here's the race that decides where they buy.</p>
+    <div class="la2-race la2-reveal" id="la2-race">
+      <div class="la2-clockrow">
+        <div class="la2-clock"><b id="la2-clock-num">0</b><span>seconds</span></div>
+        <p style="max-width:420px;color:var(--la2-muted);text-align:left">While the clock runs, the buyer is still on their phone, still shopping, still ready to talk. <strong style="color:var(--la2-text)">Whoever answers first owns the conversation.</strong></p>
+      </div>
+      <div class="la2-lane">
+        <div class="la2-lane-head">Your store at 9:47 PM <span>Silence until morning — if anyone remembers</span></div>
+        <div class="la2-track"><div class="la2-bar la2-bar-slow"></div></div>
+      </div>
+      <div class="la2-lane">
+        <div class="la2-lane-head">Speed to Lead™ <span>Answered in under 30 seconds, conversation started, follow-up running</span></div>
+        <div class="la2-track"><div class="la2-bar la2-bar-fast"></div></div>
+      </div>
+      <p class="la2-race-note">Illustration of response timing only — not a measurement of any specific store's results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="la2-sec" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">Do your own math</p>
+    <h2 class="la2-reveal">What's silence costing your store?</h2>
+    <p class="la2-lead la2-reveal">Move the sliders to your store's numbers. This is your estimate, from your assumptions — printed right here, nothing hidden.</p>
+    <div class="la2-calc la2-reveal">
+      <div>
+        <div class="la2-field"><label for="la2-c-leads">Leads per month <output id="la2-o-leads">200</output></label>
+          <input type="range" id="la2-c-leads" min="25" max="1000" step="25" value="200"></div>
+        <div class="la2-field"><label for="la2-c-after">Share after-hours or unanswered <output id="la2-o-after">40%</output></label>
+          <input type="range" id="la2-c-after" min="5" max="90" step="5" value="40"></div>
+        <div class="la2-field"><label for="la2-c-close">Close rate on answered leads <output id="la2-o-close">10%</output></label>
+          <input type="range" id="la2-c-close" min="2" max="40" step="1" value="10"></div>
+        <div class="la2-field" style="margin-bottom:0"><label for="la2-c-gross">Average gross per sale <output id="la2-o-gross">$2,000</output></label>
+          <input type="range" id="la2-c-gross" min="500" max="6000" step="250" value="2000"></div>
+      </div>
+      <div class="la2-calc-out" aria-live="polite">
+        <p style="margin:0 0 8px;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;font-weight:700">Estimated gross left on the table</p>
+        <div class="la2-big" id="la2-calc-result">$16,000</div>
+        <p id="la2-calc-detail">per month — about 8 sales from 80 after-hours or unanswered leads, at your assumptions.</p>
+        <p>Illustrative estimate only: leads × after-hours/unanswered share × close rate × average gross. Not a guarantee of results — your numbers will differ, and we show you the system's real numbers every month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="la2-sec" id="la2-how" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">How it works</p>
+    <h2 class="la2-reveal">From raised hand to booked appointment.</h2>
+    <p class="la2-lead la2-reveal">Five steps, running whether your store is open or not.</p>
+    <div class="la2-journey">
+      <div class="la2-step la2-reveal"><h3>A lead comes in</h3><p>From social, your website, a marketplace, a missed call, or your own dead-lead list.</p></div>
+      <div class="la2-step la2-reveal"><h3>Answered in under 30 seconds</h3><p>By text and email, day or night — in English and Spanish.</p></div>
+      <div class="la2-step la2-reveal"><h3>A real conversation starts</h3><p>Questions answered, objections handled, the buyer moved toward a visit — not a dead-end autoresponder.</p></div>
+      <div class="la2-step la2-reveal"><h3>The appointment books</h3><p>Booked, confirmed, and reminded — with no-show rescue if they slip.</p></div>
+      <div class="la2-step la2-reveal"><h3>Follow-up until booked</h3><p>A steady, polite cadence until the lead replies, books, or opts out — and it stops the moment a real conversation starts. After the sale, Lumina asks for the review and the referral.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section class="la2-sec" id="la2-system" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">What Lumina does</p>
+    <h2 class="la2-reveal">One system for the work that usually slips through the cracks.</h2>
+    <p class="la2-lead la2-reveal">The full revenue system carries the whole problem — leads, calls, dead lists, and reviews — not just the first reply.</p>
+    <div class="la2-grid">
+      <div class="la2-card la2-reveal"><div class="la2-ico" aria-hidden="true">⚡</div><h3>Instant Lead Response</h3><p>Every web, social, and marketplace lead answered by text and email in under 30 seconds, day or night.</p></div>
+      <div class="la2-card la2-reveal"><div class="la2-ico" aria-hidden="true">🔁</div><h3>Follow-Up That Doesn't Quit</h3><p>A persistent, polite cadence that stops the moment the lead replies — no lead depends on somebody remembering a callback between customers on the lot.</p></div>
+      <div class="la2-card la2-reveal"><div class="la2-ico" aria-hidden="true">📞</div><h3>Luna Phone Agent</h3><p>Calls answered when your team can't — after hours, during the Saturday rush, on holidays — so a ringing phone never becomes a lost buyer.</p></div>
+      <div class="la2-card la2-reveal"><div class="la2-ico" aria-hidden="true">♻️</div><h3>Dead-Lead Reactivation</h3><p>Your old application and lead lists worked again, in English and Spanish, until people reply, buy, or opt out.</p></div>
+      <div class="la2-card la2-reveal"><div class="la2-ico" aria-hidden="true">⭐</div><h3>Review &amp; Referral Engine</h3><p>Appointments booked, confirmed, reminded — and happy buyers turned into Google reviews and referrals after the sale.</p></div>
+      <div class="la2-card la2-reveal"><div class="la2-ico" aria-hidden="true">🎥</div><h3>Luna Live™ on Your Site</h3><p>The same live greeter you just met at the top of this page, on your store's website — answering visitors face to face, around the clock.</p></div>
+    </div>
+    <p class="la2-fine la2-reveal">Connects with Facebook &amp; Instagram, Google reviews, SMS &amp; email, calendars, and Stripe. Built on proven platforms. Your domain, your data, your relationships — exportable and yours.</p>
+  </div>
+</section>
+
+<!-- WHY NOT PEOPLE + BEYOND DEALERS -->
+<section class="la2-sec" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">Why not just people?</p>
+    <h2 class="la2-reveal">Speed people can't match. Follow-up that never slips.</h2>
+    <div class="la2-grid" style="margin-top:44px">
+      <div class="la2-card la2-reveal"><h3>Speed people can't match</h3><p>62% of calls to businesses go unanswered, and 78% of buyers go with whoever responds first. A human can't answer in under 30 seconds at 2 AM — Lumina can.</p></div>
+      <div class="la2-card la2-reveal"><h3>Follow-up that never slips</h3><p>It never gets busy, sick, or discouraged — and it never forgets. Every lead worked until they reply, book, or opt out.</p></div>
+      <div class="la2-card la2-reveal"><h3>Your people stay where they're best</h3><p>Salespeople building trust and closing deals in person — not chasing voicemail. Lumina handles attention; humans handle relationships.</p></div>
+    </div>
+    <div class="la2-pilot la2-reveal" style="text-align:left">
+      <p><b>One engine. More than dealerships.</b> Lumina launched with dealers because that's where the follow-up problem is loudest — and it's being proven live in a real Buy Here Pay Here store right now, a dealership running the platform on real leads with real follow-up. But a lead that goes cold overnight costs a finance company, a real estate team, or a service business exactly what it costs a dealership. The plans below are our dealer plans; if you run a different kind of business, book a demo and we'll quote it per business — same engine, your numbers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="la2-sec" id="la2-pricing" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">Pricing</p>
+    <h2 class="la2-reveal">Priced per rooftop. Sized to the problem it carries.</h2>
+    <p class="la2-lead la2-reveal">Answering leads only, or leads plus calls plus dead lists plus reviews — that's the difference between the two plans.</p>
+    <div class="la2-plans">
+      <div class="la2-plan la2-reveal">
+        <h3>Speed to Lead™ Core</h3>
+        <div class="la2-amt">$997<small>/mo per rooftop</small></div>
+        <ul>
+          <li>Every lead answered in under 30 seconds — nights, weekends, holidays</li>
+          <li>Follow-up chain that runs until the appointment is booked</li>
+          <li>English and Spanish, by text and email</li>
+          <li>One rooftop, standard lead volume</li>
+          <li>Monthly report on response times, appointments, and results</li>
+        </ul>
+        <a class="la2-btn la2-btn-ghost" href="https://api.leadconnectorhq.com/widget/bookings/lumina-demo-call" target="_blank" rel="noopener">Book a Demo</a>
+      </div>
+      <div class="la2-plan la2-hot la2-reveal">
+        <span class="la2-tag">Full Revenue System</span>
+        <h3>Dealer Revenue System</h3>
+        <div class="la2-amt">$1,499<small>/mo per rooftop</small></div>
+        <ul>
+          <li>Everything in Speed to Lead™ Core</li>
+          <li>Luna phone agent answering calls your team can't</li>
+          <li>Reactivation Cadence working your dead-lead and incomplete-application lists</li>
+          <li>Review &amp; Referral Engine after every sale</li>
+          <li>Luna Live™ live greeter on your store's website</li>
+          <li>Appointment confirmations, reminders, and no-show rescue</li>
+        </ul>
+        <a class="la2-btn" href="https://api.leadconnectorhq.com/widget/bookings/lumina-demo-call" target="_blank" rel="noopener">Book a Demo</a>
+      </div>
+    </div>
+    <div class="la2-pilot la2-reveal">
+      <p><b>Start with a pilot:</b> the Reactivation Pilot is <b>$500–$1,000 one-time</b> — we re-run your dead-lead and incomplete-application lists by text and email, in English and Spanish. Replies route straight to your team, and you get a report of replies and appointments booked — real numbers before you commit to a monthly plan.</p>
+    </div>
+    <p class="la2-fine la2-reveal">No earnings guarantees — we sell a system and show you its numbers every month. Unusual lead volume may land a quote at the top of the range; your exact figure is confirmed on the demo call before anything starts.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="la2-sec" id="la2-faq" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">Straight answers</p>
+    <h2 class="la2-reveal">Questions dealers ask us.</h2>
+    <div class="la2-faq" style="margin-top:44px">
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">Does this replace my salespeople?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>No. Lumina handles attention — the instant answer and the follow-up that never slips — so your people stay where they're best: building trust and closing deals in person. Automating systems, not people.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">What leads does Speed to Lead™ answer?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>Web, social, and marketplace leads, missed calls, and your own dead-lead list — answered by text and email in under 30 seconds, day or night, in English and Spanish.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">When does the follow-up stop?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>The moment a real conversation starts. The cadence is persistent and polite, and it ends when the lead replies, books, or opts out.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">What's the difference between $997 and $1,499?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>How much of your store's revenue problem Lumina carries. $997/mo per rooftop is the core: instant response plus the follow-up chain until booking. $1,499/mo per rooftop is the full revenue system: core plus the Luna phone agent, Reactivation Cadence, Review &amp; Referral Engine, and Luna Live™ on your site.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">Can I see real numbers before committing monthly?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>Yes — start with the Reactivation Pilot ($500–$1,000 one-time). We work your dead lists, replies route straight to your team, and you get a report of replies and appointments booked before any monthly plan.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">Do you guarantee sales or earnings?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>No earnings guarantees — we sell a system and show you its numbers every month: response times, appointments, and results. The calculator above is an illustrative estimate from your own assumptions, not a promise.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">I'm not a dealership. Does it work for my business?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>The same engine configures around your pipeline instead of a sales lot — finance, real estate, and service businesses lose the same overnight lead a dealership does. Book a demo and we'll quote it per business.</p></div></div>
+      <div class="la2-faq-item la2-reveal"><button class="la2-faq-q" aria-expanded="false">Who owns the data and the relationships?<span class="la2-plus" aria-hidden="true">+</span></button>
+        <div class="la2-faq-a"><p>You do. Your domain, your data, your relationships — exportable and yours, built on proven platforms.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="la2-sec la2-final" style="padding-top:10px">
+  <div class="la2-wrap">
+    <p class="la2-kicker la2-reveal">See it on your store</p>
+    <h2 class="la2-reveal">See if Lumina fits your store.</h2>
+    <p class="la2-lead la2-reveal">Talk to Luna Live™ at the top of this page, book a demo, or call us — a lead answered in under 30 seconds is the whole pitch, and we'll prove it on the call.</p>
+    <div class="la2-ctas la2-reveal">
+      <a class="la2-btn" href="https://api.leadconnectorhq.com/widget/bookings/lumina-demo-call" target="_blank" rel="noopener">Book a Demo</a>
+      <a class="la2-btn la2-btn-ghost" href="tel:+16107728108">Call (610) 772-8108</a>
+      <a class="la2-btn la2-btn-ghost" href="mailto:admin@getluminaai.com">admin@getluminaai.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="la2-footer">
+  <div class="la2-wrap">
+    <p><b>Lumina AI by NovaStar AI Solutions — Allentown, PA</b><br>Automating systems, not people.</p>
+    <p style="margin-top:14px"><a href="tel:+16107728108">(610) 772-8108</a> · <a href="mailto:admin@getluminaai.com">admin@getluminaai.com</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></p>
+    <p style="margin-top:10px">© 2026 Lumina AI by NovaStar AI Solutions</p>
+  </div>
+</footer>
+
+<div class="la2-dock" id="la2-dock"><button type="button" id="la2-dock-btn"><i aria-hidden="true"></i>Talk to Luna Live™</button></div>
+<button class="la2-top" id="la2-top-btn" type="button" aria-label="Back to top">↑</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var NS = window.LuminaAIv2 = window.LuminaAIv2 || {};
+function ready(fn){ if(document.readyState!=="loading"){fn();} else {document.addEventListener("DOMContentLoaded",fn);} }
+ready(function(){
+  var root=document.getElementById("lumina-ai-v2"); if(!root||NS.init) return; NS.init=true;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ticker: duplicate for seamless loop */
+  var track=document.getElementById("la2-ticker-track");
+  if(track){ track.innerHTML+=track.innerHTML; }
+  /* scroll progress + back to top */
+  var bar=document.getElementById("la2-progress"), topBtn=document.getElementById("la2-top-btn");
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    if(bar){ bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%"; }
+    if(topBtn){ topBtn.classList.toggle("la2-show",h.scrollTop>700); }
+  }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  if(topBtn){ topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});}); }
+  /* dock: show when Luna stage out of view */
+  var dock=document.getElementById("la2-dock"), stage=document.getElementById("la2-luna-stage"), dockBtn=document.getElementById("la2-dock-btn");
+  if(dockBtn&&stage){ dockBtn.addEventListener("click",function(){stage.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}); }
+  if(dock&&stage&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ dock.classList.toggle("la2-show",!e.isIntersecting); }); },{threshold:0.08}).observe(stage);
+  }
+  /* reveals + count-ups + race */
+  function countUp(el){
+    var target=parseInt(el.getAttribute("data-la2-count"),10)||0;
+    if(reduced){ el.textContent=target; return; }
+    var t0=null;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1400,1); el.textContent=Math.round(target*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var race=document.getElementById("la2-race"), clockNum=document.getElementById("la2-clock-num"), raceDone=false;
+  function runRace(){
+    if(raceDone||!race) return; raceDone=true; race.classList.add("la2-run");
+    if(reduced){ if(clockNum)clockNum.textContent="30"; return; }
+    var t0=null;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/3000,1); if(clockNum)clockNum.textContent=Math.round(30*p); if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("la2-in");
+      e.target.querySelectorAll("[data-la2-count]").forEach(countUp);
+      if(e.target===race) runRace();
+      io.unobserve(e.target);
+    }); },{threshold:0.18});
+    root.querySelectorAll(".la2-reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    root.querySelectorAll(".la2-reveal").forEach(function(el){ el.classList.add("la2-in"); });
+    root.querySelectorAll("[data-la2-count]").forEach(countUp); runRace();
+  }
+  /* calculator */
+  var ids=["leads","after","close","gross"], els={};
+  ids.forEach(function(k){ els[k]=document.getElementById("la2-c-"+k); els["o_"+k]=document.getElementById("la2-o-"+k); });
+  var result=document.getElementById("la2-calc-result"), detail=document.getElementById("la2-calc-detail");
+  function money(n){ return "$"+Math.round(n).toLocaleString("en-US"); }
+  function calc(){
+    if(!els.leads) return;
+    var leads=+els.leads.value, after=+els.after.value, close=+els.close.value, gross=+els.gross.value;
+    els.o_leads.textContent=leads; els.o_after.textContent=after+"%"; els.o_close.textContent=close+"%"; els.o_gross.textContent=money(gross);
+    var missed=leads*after/100, sales=missed*close/100, total=sales*gross;
+    if(result) result.textContent=money(total);
+    if(detail) detail.textContent="per month — about "+(Math.round(sales*10)/10)+" sales from "+Math.round(missed)+" after-hours or unanswered leads, at your assumptions. That's "+money(total*12)+" a year left on the table.";
+  }
+  ids.forEach(function(k){ if(els[k]) els[k].addEventListener("input",calc); });
+  calc();
+  /* FAQ accordion */
+  root.querySelectorAll(".la2-faq-item").forEach(function(item){
+    var q=item.querySelector(".la2-faq-q"), a=item.querySelector(".la2-faq-a");
+    if(!q||!a) return;
+    q.addEventListener("click",function(){
+      var open=item.classList.contains("la2-open");
+      root.querySelectorAll(".la2-faq-item.la2-open").forEach(function(o){ o.classList.remove("la2-open"); o.querySelector(".la2-faq-a").style.maxHeight="0"; o.querySelector(".la2-faq-q").setAttribute("aria-expanded","false"); });
+      if(!open){ item.classList.add("la2-open"); a.style.maxHeight=a.scrollHeight+"px"; q.setAttribute("aria-expanded","true"); }
+    });
+  });
+  /* particles */
+  var canvas=document.getElementById("la2-particles");
+  if(canvas&&!reduced&&canvas.getContext){
+    var ctx=canvas.getContext("2d"), pts=[], W=0, H=0, raf=null;
+    function size(){ W=canvas.width=root.offsetWidth; H=canvas.height=Math.min(root.offsetHeight,2600);
+      var n=Math.min(90,Math.floor(W/16)); pts=[];
+      for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,o:Math.random()*.6+.2});
+    }
+    function draw(){ ctx.clearRect(0,0,W,H);
+      pts.forEach(function(p){ p.y-=p.s; if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fillStyle="rgba(148,197,255,"+p.o+")"; ctx.fill(); });
+      raf=requestAnimationFrame(draw);
+    }
+    size(); draw();
+    window.addEventListener("resize",function(){ if(raf)cancelAnimationFrame(raf); size(); draw(); });
+  }
+});
+})();
+</script>
