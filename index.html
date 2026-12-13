@@ -7,103 +7,318 @@
 <meta name="description" content="Lumina Capital matches your deal to the right lenders. Upload the file, AI Underwriting extracts the parameters, and you get exactly 3 lender recommendations with the why. Built for brokers and small broker shops.">
 <meta property="og:title" content="Lumina Capital — The Broker Platform for Deals With No Home">
 <meta property="og:description" content="Upload a deal, get exactly 3 lender recommendations with the why — from a verified database of 695 active lender records across 31 categories.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getluminacapital.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0f1a; --bg2:#0e1626; --card:#111c30; --line:rgba(212,175,55,.28);
-    --gold:#d4af37; --gold2:#e8c96a; --ink:#f4efe4; --muted:#b9b09a; --muted2:#8f8772;
-    --green:#2f9e6e;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
-  .sans{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  header{position:sticky;top:0;background:rgba(10,15,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-  .brand{font-size:21px;letter-spacing:.02em}
-  .brand b{color:var(--gold)}
-  .nav a.nl{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14.5px}
-  .nav a.nl:hover{color:var(--gold2)}
-  .hero{padding:52px 0 34px;background:radial-gradient(900px 480px at 78% -10%,rgba(212,175,55,.13),transparent 60%),var(--bg)}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
-  @media(min-width:920px){.hero-grid{grid-template-columns:1.02fr .98fr}}
-  .pill{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
-  h1{font-size:42px;line-height:1.12;margin:16px 0 14px;font-weight:600}
-  h1 .gold{color:var(--gold)}
-  .lede{font-size:18.5px;color:var(--muted);max-width:56ch;margin-bottom:22px}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-  .btn{display:inline-block;padding:13px 22px;border-radius:10px;text-decoration:none;font-size:15.5px;font-weight:600}
-  .btn-gold{background:var(--gold);color:#14100a}
-  .btn-outline{border:1px solid var(--line);color:var(--ink)}
-  .sub{font-size:14px;color:var(--muted2);max-width:58ch}
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-  .strip-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:18px 0}
-  .stat{text-align:center;min-width:140px;flex:1}
-  .stat .n{font-size:27px;color:var(--gold)}
-  .stat .l{font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-  section{padding:56px 0}
-  h2{font-size:31px;margin-bottom:10px;font-weight:600}
-  .sec-intro{color:var(--muted);max-width:66ch;margin-bottom:30px;font-size:16.5px}
-  .steps{display:grid;grid-template-columns:1fr;gap:16px}
-  @media(min-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .step .k{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-  .step h3{font-size:19px;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:15px}
-  .dark{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .callout{border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(212,175,55,.06);color:var(--ink);max-width:78ch}
-  .callout b{color:var(--gold2)}
-  .plans{display:grid;grid-template-columns:1fr;gap:16px}
-  @media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
-  .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
-  .plan.featured{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-  .plan .tag{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold2)}
-  .plan .price{font-size:38px;margin:8px 0 2px}
-  .plan .price span{font-size:16px;color:var(--muted)}
-  .plan ul{list-style:none;margin:14px 0 20px;color:var(--muted);font-size:15px}
-  .plan li{margin-bottom:8px}
-  .plan .btn{margin-top:auto;text-align:center}
-  .closing{text-align:center;padding:64px 0}
-  .closing .big{font-size:32px;max-width:22ch;margin:0 auto 12px}
-  .closing p{color:var(--muted);margin-bottom:22px}
-  footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2)}
-  footer .brand{margin-bottom:12px}
-  footer p,footer li{color:var(--muted);font-size:14px}
-  footer h4{margin:20px 0 8px;font-size:15px;color:var(--ink)}
-  footer ul{margin-left:18px}
-  .fine{font-size:12.5px;color:var(--muted2);margin-top:12px}
+:root{
+  --bg:#04070f;--bg2:#070d1c;--card:rgba(17,28,48,.72);--card2:rgba(13,22,40,.88);
+  --line:rgba(212,175,55,.26);--line2:rgba(94,234,212,.20);
+  --gold:#d4af37;--gold2:#f0d47c;--cyan:#22d3ee;--emerald:#34d399;
+  --ink:#f6f1e3;--muted:#c3bba4;--muted2:#97907c;
+  --disp:'Sora',-apple-system,'Segoe UI',sans-serif;--sans:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--gold);color:#14100a}
+a{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+
+/* ---------- ambient background ---------- */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
+  radial-gradient(1100px 600px at 85% -10%,rgba(212,175,55,.14),transparent 60%),
+  radial-gradient(900px 560px at -10% 30%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(800px 500px at 60% 110%,rgba(52,211,153,.08),transparent 60%),var(--bg)}
+.aurora::before,.aurora::after{content:"";position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.aurora::before{background:radial-gradient(circle,rgba(212,175,55,.30),transparent 65%);top:-28vmax;right:-18vmax;animation:drift1 26s ease-in-out infinite alternate}
+.aurora::after{background:radial-gradient(circle,rgba(34,211,238,.26),transparent 65%);bottom:-30vmax;left:-20vmax;animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-9vmax,7vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(8vmax,-6vmax) scale(1.1)}}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background:linear-gradient(rgba(148,197,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,197,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+main,header,footer,.ticker-wrap{position:relative;z-index:1}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;transition:background .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(4,7,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+.brand{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
+.brand b{background:linear-gradient(92deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald);margin-left:8px;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulseDot 2.4s infinite;vertical-align:middle}
+@keyframes pulseDot{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.nav nav{display:flex;align-items:center;gap:4px}
+.nav a.nl{color:var(--muted);text-decoration:none;padding:8px 12px;font-size:14.5px;font-weight:500;border-radius:8px;transition:color .2s,background .2s}
+.nav a.nl:hover{color:var(--gold2);background:rgba(212,175,55,.08)}
+.nav .nav-cta{margin-left:10px}
+@media(max-width:760px){.nav a.nl{display:none}.nav .nav-cta{display:inline-block}}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-block;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:15.5px;font-weight:700;font-family:var(--sans);overflow:hidden;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s;will-change:transform}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-gold{background:linear-gradient(120deg,#b8912a,var(--gold) 45%,var(--gold2));color:#171106;box-shadow:0 10px 34px rgba(212,175,55,.35)}
+.btn-gold:hover{box-shadow:0 16px 44px rgba(212,175,55,.5)}
+.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn-gold:hover::after{left:130%}
+.btn-outline{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* ---------- announcement ---------- */
+.announce{border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(212,175,55,.10),rgba(34,211,238,.07),rgba(212,175,55,.10));background-size:200% 100%;animation:sheen 9s linear infinite;text-align:center;padding:11px 16px;font-size:14.5px;color:var(--ink)}
+@keyframes sheen{to{background-position:200% 0}}
+.announce b{color:var(--gold2)}
+.announce a{font-weight:700;text-decoration:none}
+.announce a:hover{text-decoration:underline}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.02fr .98fr}.hero{padding:84px 0 44px}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;background:rgba(212,175,55,.07)}
+.pill .live-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);animation:pulseDot 2.4s infinite}
+h1{font-family:var(--disp);font-size:clamp(40px,6.2vw,68px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:20px 0 18px}
+h1 .gold{background:linear-gradient(94deg,var(--gold) 10%,var(--gold2) 45%,#fff3cf 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShift 6s ease-in-out infinite}
+@keyframes goldShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.lede{font-size:18.5px;color:var(--muted);max-width:56ch;margin-bottom:26px}
+.lede b{color:var(--ink)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sub{font-size:14px;color:var(--muted2);max-width:58ch}
+.hero-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+.hero-proof div{font-size:13.5px;color:var(--muted)}
+.hero-proof b{display:block;font-family:var(--disp);font-size:19px;color:var(--ink)}
+.hero-proof b em{font-style:normal;color:var(--gold2)}
+
+/* Luna stage */
+.luna-zone{position:relative;perspective:1200px}
+.luna-glow{position:absolute;inset:-8% -6%;background:radial-gradient(closest-side,rgba(212,175,55,.28),rgba(34,211,238,.12) 55%,transparent 75%);filter:blur(28px);animation:glowPulse 5s ease-in-out infinite;pointer-events:none}
+@keyframes glowPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+#luna-capital-widget.llcap-card{position:relative;max-width:600px;border-radius:22px;padding:24px;
+  background:linear-gradient(165deg,rgba(20,32,56,.92),rgba(8,13,26,.96));
+  border:1px solid rgba(212,175,55,.45);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset,0 0 60px rgba(212,175,55,.14);
+  transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+#luna-capital-widget .llcap-badge{background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.35);font-weight:700}
+#luna-capital-widget .llcap-title{font-family:var(--disp);font-weight:800;font-size:27px;letter-spacing:-.01em}
+#luna-capital-widget .llcap-sub{color:var(--muted)}
+#luna-capital-widget .llcap-stage{border-radius:16px;border:1px solid rgba(255,255,255,.09);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 44px rgba(0,0,0,.55)}
+#luna-capital-widget .llcap-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 48%,transparent 62%);background-size:250% 100%;animation:stageSheen 7s ease-in-out infinite}
+@keyframes stageSheen{0%,55%{background-position:120% 0}90%,100%{background-position:-60% 0}}
+#luna-capital-widget .llcap-live .llcap-dot{animation:blinkDot 1.4s ease-in-out infinite}
+@keyframes blinkDot{50%{opacity:.35}}
+#luna-capital-widget .llcap-start{background:linear-gradient(120deg,#059669,var(--emerald));color:#04150d;box-shadow:0 10px 30px rgba(52,211,153,.4);transition:transform .25s,box-shadow .25s}
+#luna-capital-widget .llcap-start:hover:not([disabled]){transform:translateY(-2px);box-shadow:0 16px 40px rgba(52,211,153,.55)}
+.float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:14px;
+  background:rgba(10,17,32,.78);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 18px 44px rgba(0,0,0,.55);font-size:13px;font-weight:600;color:var(--ink);pointer-events:none;max-width:250px}
+.float-card small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.float-card .fc-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(212,175,55,.15);border:1px solid var(--line)}
+.float-card .fc-ic svg{width:18px;height:18px;stroke:var(--gold2)}
+.fc-1{top:-22px;left:-14px;animation:floaty 6s ease-in-out infinite}
+.fc-2{bottom:64px;right:-16px;animation:floaty 7.5s ease-in-out infinite reverse}
+.fc-3{bottom:-24px;left:6%;animation:floaty 8.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media(max-width:640px){.fc-1{left:2px;top:-18px}.fc-2{display:none}.fc-3{left:2px;bottom:-18px}.luna-zone{margin-bottom:26px}}
+.pipe-mini{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.pipe-mini span{padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.pipe-mini span.on{color:#04150d;background:var(--emerald);border-color:var(--emerald)}
+.pipe-mini i{font-style:normal;color:var(--gold2)}
+
+/* ---------- ticker ---------- */
+.ticker-wrap{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(7,13,28,.66);backdrop-filter:blur(8px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker{display:flex;gap:0;width:max-content;animation:tick 38s linear infinite;padding:15px 0}
+.ticker-wrap:hover .ticker{animation-play-state:paused}
+.ticker span{display:inline-flex;align-items:center;gap:14px;padding:0 22px;font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ticker span::after{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- stats ---------- */
+.strip{padding:52px 0 8px}
+.strip-in{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:860px){.strip-in{grid-template-columns:repeat(4,1fr)}}
+.stat{text-align:center;padding:28px 14px;border-radius:18px;background:var(--card);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(10px);transition:transform .35s,border-color .35s}
+.stat:hover{transform:translateY(-5px);border-color:var(--line)}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:46px;line-height:1;background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:12.5px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-top:9px;font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:84px 0 20px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+h2{font-family:var(--disp);font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin-bottom:14px}
+h2 .gold{color:var(--gold2)}
+.sec-intro{color:var(--muted);max-width:68ch;margin-bottom:40px;font-size:17px}
+.sec-intro b{color:var(--ink)}
+
+/* journey */
+.journey{position:relative;display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:1020px){.journey{grid-template-columns:repeat(5,1fr)}}
+.journey::before{content:"";position:absolute;left:27px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,var(--gold),var(--cyan),var(--emerald));opacity:.35;border-radius:2px}
+@media(min-width:1020px){.journey::before{left:4%;right:4%;top:27px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--emerald))}}
+.jstep{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:24px 22px 22px 74px;backdrop-filter:blur(10px);transition:transform .35s,border-color .35s,box-shadow .35s}
+@media(min-width:1020px){.jstep{padding:74px 20px 22px}}
+.jstep:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.jnum{position:absolute;left:12px;top:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:14px;color:#171106;background:linear-gradient(140deg,var(--gold2),var(--gold));box-shadow:0 0 0 6px rgba(212,175,55,.14),0 8px 22px rgba(212,175,55,.4);z-index:1}
+@media(min-width:1020px){.jnum{left:20px;top:12px}}
+.jstep .k{color:var(--cyan);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.jstep h3{font-family:var(--disp);font-size:18px;margin-bottom:7px}
+.jstep p{color:var(--muted);font-size:14.5px}
+
+/* pipeline visual */
+.pipeline{margin-top:44px;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;background:linear-gradient(160deg,rgba(17,28,48,.8),rgba(7,13,28,.9));backdrop-filter:blur(10px)}
+.pipeline h3{font-family:var(--disp);font-size:19px;margin-bottom:4px}
+.pipeline p{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.pipe-track{position:relative;display:flex;justify-content:space-between;gap:6px}
+.pipe-track::before{content:"";position:absolute;left:6%;right:6%;top:15px;height:3px;border-radius:3px;background:rgba(255,255,255,.1)}
+.pipe-fill{position:absolute;left:6%;top:15px;height:3px;border-radius:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--emerald));box-shadow:0 0 16px rgba(52,211,153,.7);transition:width 2.4s cubic-bezier(.3,.7,.3,1)}
+.pipeline.lit .pipe-fill{width:88%}
+.pipe-node{position:relative;z-index:1;text-align:center;flex:1}
+.pipe-node .pd{width:32px;height:32px;margin:0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:#0a1220;display:grid;place-items:center;transition:all .5s}
+.pipe-node .pd svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pipeline.lit .pipe-node .pd{border-color:var(--emerald);background:rgba(52,211,153,.16);box-shadow:0 0 18px rgba(52,211,153,.55)}
+.pipeline.lit .pipe-node .pd svg{stroke:var(--emerald)}
+.pipe-node:nth-child(3) .pd{transition-delay:.5s}.pipe-node:nth-child(4) .pd{transition-delay:1.1s}.pipe-node:nth-child(5) .pd{transition-delay:1.7s}.pipe-node:nth-child(6) .pd{transition-delay:2.2s}
+.pipe-node .pl{margin-top:9px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:560px){.pipe-node .pl{font-size:10px}}
+
+/* Luna Desk cards */
+.desk-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.desk-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.desk-grid{grid-template-columns:repeat(3,1fr)}}
+.dcard{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:26px;backdrop-filter:blur(10px);overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.dcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(212,175,55,.14),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.dcard:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.dcard:hover::before{opacity:1}
+.dcard .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(212,175,55,.2),rgba(34,211,238,.12));border:1px solid var(--line);margin-bottom:16px}
+.dcard .ic svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dcard .k{color:var(--cyan);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.dcard h3{font-family:var(--disp);font-size:19px;margin-bottom:8px}
+.dcard p{color:var(--muted);font-size:14.5px}
+.straight{margin:0 0 36px;border:1px solid var(--line2);border-left:4px solid var(--emerald);border-radius:16px;padding:22px 24px;background:linear-gradient(120deg,rgba(52,211,153,.09),rgba(34,211,238,.05));color:var(--ink);max-width:88ch;font-size:15.5px}
+.straight b{color:#6ee7b7}
+
+/* protection */
+.protect{position:relative;border-radius:24px;padding:clamp(28px,5vw,52px);overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(212,175,55,.12),rgba(10,17,32,.92) 45%,rgba(34,211,238,.08))}
+.protect::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(212,175,55,.3);box-shadow:0 0 0 34px rgba(212,175,55,.05),0 0 0 72px rgba(212,175,55,.03);animation:spinSlow 40s linear infinite;pointer-events:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.protect p{color:var(--muted);font-size:16.5px;max-width:76ch;position:relative;z-index:1}
+.protect p b{color:var(--gold2)}
+.protect-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.protect-chips span{padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(4,7,15,.55);font-size:13px;font-weight:600}
+.protect-chips span b{color:var(--gold2)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
+@media(min-width:920px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;backdrop-filter:blur(10px);transition:transform .35s,box-shadow .35s,border-color .35s}
+.plan:hover{transform:translateY(-7px);box-shadow:0 30px 64px rgba(0,0,0,.55)}
+.plan.featured{border:1px solid var(--gold);background:linear-gradient(170deg,rgba(212,175,55,.16),rgba(13,22,40,.94) 55%);box-shadow:0 24px 60px rgba(212,175,55,.18)}
+.plan .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--gold),var(--gold2));color:#171106;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(212,175,55,.45);white-space:nowrap}
+.plan .tag{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.plan .price{font-family:var(--disp);font-weight:800;font-size:52px;line-height:1.05;margin:12px 0 4px}
+.plan .price span{font-size:17px;color:var(--muted);font-weight:600}
+.plan .plan-sub{color:var(--muted);font-size:14px}
+.plan ul{list-style:none;margin:20px 0 26px;color:var(--muted);font-size:15px}
+.plan li{margin-bottom:11px;padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:rgba(52,211,153,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan .btn{margin-top:auto;text-align:center}
+
+/* closing */
+.closing{text-align:center;padding:110px 0 90px}
+.closing .big{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:20ch;margin:0 auto 16px}
+.closing .big .gold{background:linear-gradient(94deg,var(--gold),var(--gold2),#fff3cf,var(--gold));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShift 6s ease-in-out infinite}
+.closing p{color:var(--muted);font-size:17px;margin-bottom:30px}
+.closing .cta-row{justify-content:center}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:52px 0 54px;background:rgba(5,8,16,.78);backdrop-filter:blur(10px)}
+footer .brand{margin-bottom:14px;display:inline-block}
+footer p,footer li{color:var(--muted);font-size:14px}
+footer p{max-width:92ch;margin-bottom:12px}
+footer h4{font-family:var(--disp);margin:26px 0 10px;font-size:15px;color:var(--ink)}
+footer ul{margin-left:18px}
+footer li{margin-bottom:6px}
+.fine{font-size:12.5px;color:var(--muted2);margin-top:14px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .ticker{animation:none}
+  #net{display:none}
+}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
 
-<header>
+<header id="site-header">
   <div class="wrap nav">
-    <div class="brand">Lumina <b>Capital</b></div>
-    <nav class="sans">
+    <a class="brand" href="#top">Lumina <b>Capital</b><span class="dot" aria-hidden="true"></span></a>
+    <nav aria-label="Primary">
       <a class="nl" href="#how">How It Works</a>
       <a class="nl" href="#lunadesk">Luna Desk™</a>
       <a class="nl" href="#protection">Protection</a>
       <a class="nl" href="#plans">Plans</a>
+      <a class="btn btn-gold btn-sm nav-cta" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Founding Broker →</a>
     </nav>
   </div>
 </header>
-<div style="background:#0c1220;border-bottom:1px solid rgba(212,175,55,.45);color:#f4efe4;text-align:center;padding:12px 16px;font-size:15.5px;line-height:1.5"><b style="color:#e8c96a">NEW — Luna Desk™</b> · The built-in loan officer agent that reactivates your past clients, builds the file, and works every deal toward Funded — while you keep every key decision. <a href="#lunadesk" style="color:#e8c96a;font-weight:600">See how it works →</a></div>
+<div class="announce"><b>NEW — Luna Desk™</b> · The built-in loan officer agent that reactivates your past clients, builds the file, and works every deal toward Funded — while you keep every key decision. <a href="#lunadesk">See how it works →</a></div>
 
-<main>
+<main id="top">
   <!-- HERO -->
   <div class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <span class="pill sans">For brokers &amp; small broker shops</span>
+      <div class="reveal in">
+        <span class="pill"><span class="live-dot" aria-hidden="true"></span>For brokers &amp; small broker shops</span>
         <h1>Every broker has deals with <span class="gold">no home.</span> This is where they land.</h1>
         <p class="lede">Upload the deal file. AI Underwriting extracts the parameters — you confirm them. The engine returns exactly 3 lender recommendations with the why, drawn from a verified database of 695 active lender records across 31 categories. Then <b>Luna Desk™</b>, the platform's built-in loan officer agent, works the deal for you — file, package, submission, and follow-up — on your approval at every step.</p>
-        <div class="cta-row sans">
+        <div class="cta-row">
           <a class="btn btn-gold" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Become a Founding Broker →</a>
           <a class="btn btn-outline" href="#how">See How It Works</a>
         </div>
         <p class="sub">No guarantee of funding or results — lenders make their own decisions. What we guarantee is the work: real matching, honest reasoning, and a database that stays protected so it stays valuable.</p>
+        <div class="hero-proof" aria-label="Platform at a glance">
+          <div><b>695</b>active lender records</div>
+          <div><b>31</b>deal categories</div>
+          <div><b><em>3</em> + the why</b>recommendations per deal</div>
+          <div><b>$149<em>/mo</em></b>founding rate, locked</div>
+        </div>
       </div>
-      <div>
-        <!--
+      <div class="luna-zone reveal in d1">
+        <div class="luna-glow" aria-hidden="true"></div>
+        <div class="float-card fc-1" aria-hidden="true">
+          <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <span>3 recommendations<small>each with the why</small></span>
+        </div>
+        <div class="float-card fc-2" aria-hidden="true">
+          <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>One lender unlocked<small>per deal, logged</small></span>
+        </div>
+        <div class="float-card fc-3" aria-hidden="true">
+          <span>Luna Desk™ working the file
+            <span class="pipe-mini"><span class="on">Submitted</span><i>→</i><span>In Review</span><i>→</i><span>Term Sheet</span><i>→</i><span>Funded</span></span>
+          </span>
+        </div>
+<!--
   Luna for Lumina Capital — embeddable widget snippet for getluminacapital.com
   ============================================================================
   Broker-facing Luna twin. Same token endpoint, broker persona selected with
@@ -234,27 +449,48 @@
     </div>
   </div>
 
-  <!-- STATS STRIP -->
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker" id="ticker">
+      <span>Working Capital</span><span>Equipment</span><span>Real Estate</span><span>Lines of Credit</span><span>Term Loans</span><span>Factoring</span><span>Franchise</span><span>Healthcare</span><span>Construction</span><span>Trucking</span><span>Restaurants</span><span>Merchant Cash Advance</span><span>SBA</span><span>Bridge</span><span>Inventory</span><span>Startup</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
   <div class="strip">
-    <div class="wrap strip-in sans">
-      <div class="stat"><div class="n">695</div><div class="l">Active lender records</div></div>
-      <div class="stat"><div class="n">31</div><div class="l">Deal categories</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">Recommendations per deal</div></div>
-      <div class="stat"><div class="n">1</div><div class="l">Lender unlocked per deal</div></div>
+    <div class="wrap strip-in">
+      <div class="stat reveal"><div class="n" data-count="695">0</div><div class="l">Active lender records</div></div>
+      <div class="stat reveal d1"><div class="n" data-count="31">0</div><div class="l">Deal categories</div></div>
+      <div class="stat reveal d2"><div class="n" data-count="3">0</div><div class="l">Recommendations per deal</div></div>
+      <div class="stat reveal d3"><div class="n" data-count="1">0</div><div class="l">Lender unlocked per deal</div></div>
     </div>
   </div>
 
   <!-- HOW IT WORKS -->
   <section id="how">
     <div class="wrap">
-      <h2>How It Works</h2>
-      <p class="sec-intro">Five steps between a dead file and a live lender conversation. You stay in control at every one of them — the platform does the searching, you make the calls.</p>
-      <div class="steps">
-        <div class="step"><div class="k sans">Step 1</div><h3>Subscribe</h3><p>Prepaid monthly through Stripe. Founding Brokers lock $149/mo while your subscription stays active — the first 10 only. No lock-in contract; cancel any time.</p></div>
-        <div class="step"><div class="k sans">Step 2</div><h3>Upload the deal</h3><p>Drop in the deal file. AI Underwriting reads it and extracts the parameters that decide placement — amount, industry, credit grade, time in business, and the rest.</p></div>
-        <div class="step"><div class="k sans">Step 3</div><h3>Confirm the parameters</h3><p>Nothing runs on unconfirmed data. You review what the AI extracted, fix anything it got wrong, and approve the deal profile before matching.</p></div>
-        <div class="step"><div class="k sans">Step 4</div><h3>Get exactly 3 recommendations</h3><p>Each comes with the why: lender type and profile fit, deal-size band, credit grades served, indicative rate and term ranges, HQ region. Names stay anonymous at this stage.</p></div>
-        <div class="step"><div class="k sans">Step 5</div><h3>Choose one, connect</h3><p>Pick the lender to pursue for that deal. Only then is that one lender's identity and public contact route released — in-platform, for that deal, and logged. Track the deal from Submitted to Funded inside the platform.</p></div>
+      <p class="eyebrow reveal">The journey</p>
+      <h2 class="reveal">How It <span class="gold">Works</span></h2>
+      <p class="sec-intro reveal">Five steps between a dead file and a live lender conversation. You stay in control at every one of them — the platform does the searching, you make the calls.</p>
+      <div class="journey">
+        <article class="jstep reveal"><span class="jnum">1</span><div class="k">Step 1</div><h3>Subscribe</h3><p>Prepaid monthly through Stripe. Founding Brokers lock $149/mo while your subscription stays active — the first 10 only. No lock-in contract; cancel any time.</p></article>
+        <article class="jstep reveal d1"><span class="jnum">2</span><div class="k">Step 2</div><h3>Upload the deal</h3><p>Drop in the deal file. AI Underwriting reads it and extracts the parameters that decide placement — amount, industry, credit grade, time in business, and the rest.</p></article>
+        <article class="jstep reveal d2"><span class="jnum">3</span><div class="k">Step 3</div><h3>Confirm the parameters</h3><p>Nothing runs on unconfirmed data. You review what the AI extracted, fix anything it got wrong, and approve the deal profile before matching.</p></article>
+        <article class="jstep reveal d3"><span class="jnum">4</span><div class="k">Step 4</div><h3>Get exactly 3 recommendations</h3><p>Each comes with the why: lender type and profile fit, deal-size band, credit grades served, indicative rate and term ranges, HQ region. Names stay anonymous at this stage.</p></article>
+        <article class="jstep reveal d4"><span class="jnum">5</span><div class="k">Step 5</div><h3>Choose one, connect</h3><p>Pick the lender to pursue for that deal. Only then is that one lender's identity and public contact route released — in-platform, for that deal, and logged. Track the deal from Submitted to Funded inside the platform.</p></article>
+      </div>
+
+      <div class="pipeline reveal" id="pipeline">
+        <h3>Every deal, tracked to Funded</h3>
+        <p>The pipeline lives inside the platform — you always know where a deal stands and what happens next.</p>
+        <div class="pipe-track">
+          <div class="pipe-fill" aria-hidden="true"></div>
+          <div class="pipe-node"><div class="pd"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="pl">Submitted</div></div>
+          <div class="pipe-node"><div class="pd"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="pl">In Review</div></div>
+          <div class="pipe-node"><div class="pd"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="pl">Term Sheet</div></div>
+          <div class="pipe-node"><div class="pd"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="pl">Approved</div></div>
+          <div class="pipe-node"><div class="pd"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="pl">Funded</div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -262,30 +498,39 @@
   <!-- LUNA DESK -->
   <section id="lunadesk">
     <div class="wrap">
-      <h2>Meet Luna Desk™ — the agent that works your deals</h2>
-      <p class="sec-intro">Matching is only half the job. Luna Desk™ is Lumina Capital's built-in loan officer agent: it does the chasing, collecting, and packaging, while you keep every key decision — the lender choice, the package, the terms, and every client-facing message.</p>
-      <p class="sec-intro">Straight talk: Luna Desk™ prepares, packages, and delivers the email work — reactivation campaigns, submission packages, and merchant messages go out on your approval, every send logged with a real sent or failed status. Portal submissions are prepared for you to send, and texting is queued, not live. Nothing is ever sent without your approval.</p>
-      <div class="steps">
-        <div class="step"><div class="k sans">Reactivation</div><h3>Your dead list, back to life</h3><p>Import your previous-client list and Luna Desk™ builds the reactivation campaign — email first, texting only where consent is on file, opt-outs honored immediately. Responses open an intake automatically.</p></div>
-        <div class="step"><div class="k sans">Intake &amp; docs</div><h3>The file builds itself</h3><p>Luna Desk™ gathers the deal basics from your client and collects the bank statements and documents into the deal file — which feeds the same AI Underwriting and matching, with you confirming the parameters before anything runs.</p></div>
-        <div class="step"><div class="k sans">Appointments</div><h3>No dead-end submissions</h3><p>Most funders require a signed ISO agreement before they take a deal. Every recommendation shows your appointment status with that lender, and if you're not signed up with the one you pick, the signup step comes first — your package never goes out cold, and your commission stays protected.</p></div>
-        <div class="step"><div class="k sans">Submission</div><h3>You approve before it moves</h3><p>Luna Desk™ assembles the standardized submission package for your chosen lender. Nothing is recorded as sent until you approve the package — and every send is logged.</p></div>
-        <div class="step"><div class="k sans">Approval &amp; funding</div><h3>Terms land with you first</h3><p>When a funder approves, you get the alert with the terms. Nothing reaches your client until you approve them. Then the terms go out on your approval, Luna Desk™ collects what's needed, and the contract is tracked through Funded.</p></div>
-        <div class="step"><div class="k sans">Gets smarter</div><h3>Matches that learn from funded deals</h3><p>Every funded and declined outcome on the platform feeds the matching. Recommendations increasingly reflect who actually funds deals like yours — not just who says they do — and when real outcome data backs a lender, you see it right on the recommendation.</p></div>
-        <div class="step"><div class="k sans">One ISO profile</div><h3>Signup paperwork, done once</h3><p>Your ISO profile lives in Luna Desk™ — business details, principal, W-9 on file — and every funder signup pulls from it. Fill it out once; never start signup paperwork from zero again.</p></div>
-        <div class="step"><div class="k sans">Voice</div><h3>Dictate the deal</h3><p>Talk the deal in and Luna Desk™ transcribes it into the file for your review before anything saves. Hear your pending approvals read aloud when your hands are busy — the approval itself always takes your tap. Call-in phone access is coming soon.</p></div>
-        <div class="step"><div class="k sans">Commissions</div><h3>Know what you're owed</h3><p>Every funded deal tracks its commission — expected versus received, per deal and per funder. No more spreadsheets, no more guessing what a funder still owes you.</p></div>
+      <p class="eyebrow reveal">Luna Desk™</p>
+      <h2 class="reveal">Meet Luna Desk™ — the agent that <span class="gold">works your deals</span></h2>
+      <p class="sec-intro reveal">Matching is only half the job. Luna Desk™ is Lumina Capital's built-in loan officer agent: it does the chasing, collecting, and packaging, while you keep every key decision — the lender choice, the package, the terms, and every client-facing message.</p>
+      <div class="straight reveal"><b>Straight talk:</b> Luna Desk™ prepares, packages, and delivers the email work — reactivation campaigns, submission packages, and merchant messages go out on your approval, every send logged with a real sent or failed status. Portal submissions are prepared for you to send, and texting is queued, not live. Nothing is ever sent without your approval.</div>
+      <div class="desk-grid">
+        <article class="dcard reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div><div class="k">Reactivation</div><h3>Your dead list, back to life</h3><p>Import your previous-client list and Luna Desk™ builds the reactivation campaign — email first, texting only where consent is on file, opt-outs honored immediately. Responses open an intake automatically.</p></article>
+        <article class="dcard reveal d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg></div><div class="k">Intake &amp; docs</div><h3>The file builds itself</h3><p>Luna Desk™ gathers the deal basics from your client and collects the bank statements and documents into the deal file — which feeds the same AI Underwriting and matching, with you confirming the parameters before anything runs.</p></article>
+        <article class="dcard reveal d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></div><div class="k">Appointments</div><h3>No dead-end submissions</h3><p>Most funders require a signed ISO agreement before they take a deal. Every recommendation shows your appointment status with that lender, and if you're not signed up with the one you pick, the signup step comes first — your package never goes out cold, and your commission stays protected.</p></article>
+        <article class="dcard reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><div class="k">Submission</div><h3>You approve before it moves</h3><p>Luna Desk™ assembles the standardized submission package for your chosen lender. Nothing is recorded as sent until you approve the package — and every send is logged.</p></article>
+        <article class="dcard reveal d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg></div><div class="k">Approval &amp; funding</div><h3>Terms land with you first</h3><p>When a funder approves, you get the alert with the terms. Nothing reaches your client until you approve them. Then the terms go out on your approval, Luna Desk™ collects what's needed, and the contract is tracked through Funded.</p></article>
+        <article class="dcard reveal d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16l4-6 4 3 5-8"/></svg></div><div class="k">Gets smarter</div><h3>Matches that learn from funded deals</h3><p>Every funded and declined outcome on the platform feeds the matching. Recommendations increasingly reflect who actually funds deals like yours — not just who says they do — and when real outcome data backs a lender, you see it right on the recommendation.</p></article>
+        <article class="dcard reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.7-1.6 2-2.4 3.5-2.4S11.8 15.4 12.5 17M15 10h4M15 14h4"/></svg></div><div class="k">One ISO profile</div><h3>Signup paperwork, done once</h3><p>Your ISO profile lives in Luna Desk™ — business details, principal, W-9 on file — and every funder signup pulls from it. Fill it out once; never start signup paperwork from zero again.</p></article>
+        <article class="dcard reveal d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div class="k">Voice</div><h3>Dictate the deal</h3><p>Talk the deal in and Luna Desk™ transcribes it into the file for your review before anything saves. Hear your pending approvals read aloud when your hands are busy — the approval itself always takes your tap. Call-in phone access is coming soon.</p></article>
+        <article class="dcard reveal d2"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.5-3-1.5-1.8 0-3 1-3 2.3 0 3.1 6 1.7 6 4.2 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.7"/></svg></div><div class="k">Commissions</div><h3>Know what you're owed</h3><p>Every funded deal tracks its commission — expected versus received, per deal and per funder. No more spreadsheets, no more guessing what a funder still owes you.</p></article>
       </div>
     </div>
   </section>
 
   <!-- PROTECTION -->
-  <section id="protection" class="dark">
+  <section id="protection">
     <div class="wrap">
-      <h2>Protected by design</h2>
-      <p class="sec-intro">A lender database anyone can copy is worth nothing within a month. Lumina Capital is built so the asset — and your edge as a subscriber — survives.</p>
-      <div class="callout">
+      <p class="eyebrow reveal">Protection</p>
+      <h2 class="reveal">Protected <span class="gold">by design</span></h2>
+      <p class="sec-intro reveal">A lender database anyone can copy is worth nothing within a month. Lumina Capital is built so the asset — and your edge as a subscriber — survives.</p>
+      <div class="protect reveal">
         <p><b>The database is never browsable, searchable, or exportable.</b> Recommendations are profiles first; a lender's identity is released only for the one lender you select for a specific deal, and every release is logged. Submission quotas and probing detection keep the matching honest. You build your own relationship with the lender you choose — that's the point — but the map itself stays ours, so it keeps working for you deal after deal.</p>
+        <div class="protect-chips" aria-label="Protection summary">
+          <span><b>Never</b> browsable</span>
+          <span><b>Never</b> searchable</span>
+          <span><b>Never</b> exportable</span>
+          <span><b>1</b> unlock per deal</span>
+          <span><b>Every</b> release logged</span>
+        </div>
       </div>
     </div>
   </section>
@@ -293,40 +538,42 @@
   <!-- PLANS -->
   <section id="plans">
     <div class="wrap">
-      <h2>Plans</h2>
-      <p class="sec-intro">Your plan and price are set when you subscribe. Billing is prepaid monthly through Stripe and never starts before your account is live.</p>
+      <p class="eyebrow reveal">Plans</p>
+      <h2 class="reveal">Pick your <span class="gold">seat</span></h2>
+      <p class="sec-intro reveal">Your plan and price are set when you subscribe. Billing is prepaid monthly through Stripe and never starts before your account is live.</p>
       <div class="plans">
-        <div class="plan featured">
-          <div class="tag sans">Founding Broker — first 10 only</div>
+        <article class="plan featured reveal">
+          <div class="ribbon">First 10 only</div>
+          <div class="tag">Founding Broker — first 10 only</div>
           <div class="price">$149<span>/mo</span></div>
-          <p class="sans" style="color:var(--muted);font-size:14px">Locked at this rate while your subscription stays active.</p>
-          <ul class="sans">
+          <p class="plan-sub">Locked at this rate while your subscription stays active.</p>
+          <ul>
             <li>25 deal submissions / month</li>
             <li>Exactly 3 recommendations per deal, with the why</li>
             <li>One lender unlock per deal, logged</li>
             <li>Deal pipeline tracker</li>
             <li>Luna Desk™ agent layer included</li>
           </ul>
-          <a class="btn btn-gold sans" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Subscribe — Founding Broker</a>
-        </div>
-        <div class="plan">
-          <div class="tag sans">Standard Broker</div>
+          <a class="btn btn-gold" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Subscribe — Founding Broker</a>
+        </article>
+        <article class="plan reveal d1">
+          <div class="tag">Standard Broker</div>
           <div class="price">$249<span>/mo</span></div>
-          <p class="sans" style="color:var(--muted);font-size:14px">The full platform, one seat.</p>
-          <ul class="sans">
+          <p class="plan-sub">The full platform, one seat.</p>
+          <ul>
             <li>25 deal submissions / month</li>
             <li>Exactly 3 recommendations per deal, with the why</li>
             <li>One lender unlock per deal, logged</li>
             <li>Deal pipeline tracker</li>
             <li>Luna Desk™ agent layer included</li>
           </ul>
-          <a class="btn btn-outline sans" href="https://buy.stripe.com/dRm14ncYa0Nbehm4zqcs804">Subscribe — Standard Broker</a>
-        </div>
-        <div class="plan">
-          <div class="tag sans">Shop — 3 seats</div>
+          <a class="btn btn-outline" href="https://buy.stripe.com/dRm14ncYa0Nbehm4zqcs804">Subscribe — Standard Broker</a>
+        </article>
+        <article class="plan reveal d2">
+          <div class="tag">Shop — 3 seats</div>
           <div class="price">$299<span>/mo</span></div>
-          <p class="sans" style="color:var(--muted);font-size:14px">For small broker shops placing deals as a team.</p>
-          <ul class="sans">
+          <p class="plan-sub">For small broker shops placing deals as a team.</p>
+          <ul>
             <li>75 deal submissions / month</li>
             <li>3 seats included</li>
             <li>Exactly 3 recommendations per deal, with the why</li>
@@ -334,18 +581,18 @@
             <li>Deal pipeline tracker</li>
             <li>Luna Desk™ agent layer included</li>
           </ul>
-          <a class="btn btn-outline sans" href="https://buy.stripe.com/fZufZh0bocvTa169TKcs805">Subscribe — Shop</a>
-        </div>
+          <a class="btn btn-outline" href="https://buy.stripe.com/fZufZh0bocvTa169TKcs805">Subscribe — Shop</a>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- CLOSING -->
   <div class="closing">
-    <div class="wrap">
-      <div class="big">Your next deal already has a home. Find it.</div>
+    <div class="wrap reveal">
+      <div class="big">Your next deal already has a <span class="gold">home.</span> Find it.</div>
       <p>Talk to Luna above, or take one of the Founding Broker seats while they're open.</p>
-      <div class="cta-row sans" style="justify-content:center">
+      <div class="cta-row">
         <a class="btn btn-gold" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Become a Founding Broker</a>
         <a class="btn btn-outline" href="mailto:admin@getluminaai.com?subject=Lumina%20Capital%20question">Email Us</a>
       </div>
@@ -355,7 +602,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="brand">Lumina <b>Capital</b></div>
+    <a class="brand" href="#top">Lumina <b>Capital</b></a>
     <p>Lumina Capital is a software platform for independent brokers. We are not a lender, funding company, or credit provider, and we do not make lending or funding decisions — lenders make their own decisions, and no funding outcome is guaranteed. Billing is prepaid monthly through Stripe; cancel any time, no lock-in contract. Full terms are presented at signup, before billing. Lender information is released only as described on this page — one lender per deal — and every release is logged.</p>
     <p>Recommendations are based on the parameters you confirm and the lender profiles in our database; indicative rate and term ranges are profiles, not offers.</p>
     <h4>Before we start — the honest disclosures</h4>
@@ -370,5 +617,120 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* sticky nav state */
+  var header = document.getElementById("site-header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ticker: duplicate for seamless loop */
+  var ticker = document.getElementById("ticker");
+  if (ticker) ticker.innerHTML += ticker.innerHTML;
+
+  /* scroll reveal + pipeline light-up */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      if (e.target.id === "pipeline") e.target.classList.add("lit");
+      io.unobserve(e.target);
+    });
+  }, {threshold:.14, rootMargin:"0px 0px -6% 0px"}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if (io && !reduced) io.observe(el); else { el.classList.add("in"); if (el.id==="pipeline") el.classList.add("lit"); }
+  });
+
+  /* animated counters */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1500;
+    function frame(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var cio = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); } });
+  }, {threshold:.5}) : null;
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    if (cio) cio.observe(el); else countUp(el);
+  });
+
+  /* Luna stage gentle tilt (desktop pointer only) */
+  var card = document.getElementById("luna-capital-widget");
+  if (card && !reduced && window.matchMedia("(pointer:fine)").matches) {
+    var zone = card.parentElement;
+    zone.addEventListener("pointermove", function(ev){
+      var r = card.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5;
+      var y = (ev.clientY - r.top) / r.height - .5;
+      card.style.transform = "rotateY(" + (x*4).toFixed(2) + "deg) rotateX(" + (-y*4).toFixed(2) + "deg)";
+    });
+    zone.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  }
+
+  /* card spotlight follows cursor */
+  document.querySelectorAll(".dcard").forEach(function(c){
+    c.addEventListener("pointermove", function(ev){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
+      c.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  /* particle / line network */
+  var canvas = document.getElementById("net");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d"), W, H, pts = [], raf = null;
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      var n = Math.min(64, Math.floor(W * H / 26000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({
+        x: Math.random()*W, y: Math.random()*H,
+        vx: (Math.random()-.5)*.32, vy: (Math.random()-.5)*.32,
+        r: Math.random()*1.6 + .6, gold: Math.random() < .4
+      });
+    }
+    function step(){
+      ctx.clearRect(0,0,W,H);
+      for (var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fillStyle = p.gold ? "rgba(240,212,124,.75)" : "rgba(94,234,212,.65)";
+        ctx.fill();
+        for (var j = i+1; j < pts.length; j++){
+          var q = pts[j], dx = p.x-q.x, dy = p.y-q.y, d2 = dx*dx+dy*dy;
+          if (d2 < 15000){
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle = "rgba(148,197,255," + (0.13*(1-d2/15000)).toFixed(3) + ")";
+            ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+      raf = requestAnimationFrame(step);
+    }
+    resize(); step();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ if (raf) cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) step();
+    });
+  }
+})();
+</script>
 </body>
 </html>
