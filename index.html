@@ -357,10 +357,23 @@ section[id]{scroll-margin-top:96px}
 }
 
 /* ---------- package 2: explorer, calculator, timeline, comparison ---------- */
-.cat-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.cat-chip{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(17,28,48,.66);color:var(--muted);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:transform .25s,border-color .25s,color .25s,background .25s,box-shadow .25s}
+.cat-families{display:grid;gap:32px;margin-bottom:26px}
+.cat-family-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat-family-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(212,175,55,.12);border:1px solid var(--line)}
+.cat-family-ic svg{width:19px;height:19px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat-family-head h3{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.cat-family-count{flex:0 0 auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(94,234,212,.35);background:rgba(34,211,238,.07);color:#a5f3fc;font-size:11px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.cat-family-rule{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.65),rgba(34,211,238,.35),transparent)}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat-chip{position:relative;display:flex;align-items:center;min-height:58px;height:100%;padding:13px 30px 13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(23,36,60,.78),rgba(13,22,40,.78));color:var(--muted);font-family:var(--sans);font-size:14px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,color .25s,background .25s,box-shadow .25s}
+.cat-chip::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.3);transform:translateY(-50%);transition:background .25s,border-color .25s,box-shadow .25s}
 .cat-chip:hover{transform:translateY(-2px);border-color:var(--line);color:var(--ink)}
-.cat-chip[aria-pressed="true"]{background:linear-gradient(120deg,rgba(212,175,55,.28),rgba(34,211,238,.16));border-color:var(--gold);color:#fff3cf;box-shadow:0 10px 28px rgba(212,175,55,.28)}
+.cat-chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cat-chip[aria-pressed="true"]{background:linear-gradient(120deg,rgba(212,175,55,.30),rgba(34,211,238,.16));border-color:var(--gold);color:#fff3cf;box-shadow:0 10px 28px rgba(212,175,55,.30),inset 0 0 0 1px rgba(212,175,55,.35)}
+.cat-chip[aria-pressed="true"]::after{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 10px rgba(232,201,106,.9)}
+@media(max-width:699px){.cat-chip-wide{grid-column:span 2}.cat-family-head{gap:9px}.cat-family-head h3{white-space:normal;font-size:12px;letter-spacing:.1em}.cat-family-count{font-size:10.5px;padding:3px 7px}.cat-family-rule{min-width:14px}.cat-chip{font-size:13.5px;padding:12px 26px 12px 14px}}
 .cat-panel{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,34px);background:linear-gradient(150deg,rgba(212,175,55,.10),rgba(10,17,32,.94) 52%,rgba(34,211,238,.07));backdrop-filter:blur(10px);min-height:190px}
 .cat-panel.swap{animation:unlockIn .45s cubic-bezier(.2,.8,.3,1)}
 .cat-panel .cp-k{color:var(--cyan);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
@@ -639,38 +652,63 @@ section[id]{scroll-margin-top:96px}
       <p class="eyebrow reveal">31 categories</p>
       <h2 class="reveal">Tap a category. See what <span class="gold">lands there.</span></h2>
       <p class="sec-intro reveal">The matching engine draws from <b>695 active lender records across 31 categories</b>. Tap any category to see the kinds of deals that live there — the database itself stays protected, so what you see here is the shape of the deal, never the lender.</p>
-      <div class="cat-grid reveal" id="cat-grid" role="group" aria-label="Deal categories">
-          <button type="button" class="cat-chip" data-cat="0" aria-pressed="true">MCA / Working Capital</button>
-          <button type="button" class="cat-chip" data-cat="1" aria-pressed="false">Equipment Financing</button>
-          <button type="button" class="cat-chip" data-cat="2" aria-pressed="false">SBA Loans</button>
-          <button type="button" class="cat-chip" data-cat="3" aria-pressed="false">Commercial Real Estate</button>
-          <button type="button" class="cat-chip" data-cat="4" aria-pressed="false">Business Lines of Credit</button>
-          <button type="button" class="cat-chip" data-cat="5" aria-pressed="false">Term Loans</button>
-          <button type="button" class="cat-chip" data-cat="6" aria-pressed="false">Invoice Factoring</button>
-          <button type="button" class="cat-chip" data-cat="7" aria-pressed="false">Purchase Order Financing</button>
-          <button type="button" class="cat-chip" data-cat="8" aria-pressed="false">Franchise Financing</button>
-          <button type="button" class="cat-chip" data-cat="9" aria-pressed="false">Startup Financing</button>
-          <button type="button" class="cat-chip" data-cat="10" aria-pressed="false">Credit-Challenged Borrowers</button>
-          <button type="button" class="cat-chip" data-cat="11" aria-pressed="false">Trucking & Transportation</button>
-          <button type="button" class="cat-chip" data-cat="12" aria-pressed="false">Restaurants & Hospitality</button>
-          <button type="button" class="cat-chip" data-cat="13" aria-pressed="false">Healthcare Practices</button>
-          <button type="button" class="cat-chip" data-cat="14" aria-pressed="false">E-commerce & Retail</button>
-          <button type="button" class="cat-chip" data-cat="15" aria-pressed="false">Construction & Contractors</button>
-          <button type="button" class="cat-chip" data-cat="16" aria-pressed="false">Fix-and-Flip</button>
-          <button type="button" class="cat-chip" data-cat="17" aria-pressed="false">Bridge Loans</button>
-          <button type="button" class="cat-chip" data-cat="18" aria-pressed="false">Revenue-Based Financing</button>
-          <button type="button" class="cat-chip" data-cat="19" aria-pressed="false">Inventory Financing</button>
-          <button type="button" class="cat-chip" data-cat="20" aria-pressed="false">Debt Consolidation / Refinance</button>
-          <button type="button" class="cat-chip" data-cat="21" aria-pressed="false">Acquisition Financing</button>
-          <button type="button" class="cat-chip" data-cat="22" aria-pressed="false">Expansion / Second Location</button>
-          <button type="button" class="cat-chip" data-cat="23" aria-pressed="false">Owner-Occupied Real Estate</button>
-          <button type="button" class="cat-chip" data-cat="24" aria-pressed="false">Investor Real Estate</button>
-          <button type="button" class="cat-chip" data-cat="25" aria-pressed="false">Heavy Equipment</button>
-          <button type="button" class="cat-chip" data-cat="26" aria-pressed="false">Medical Equipment</button>
-          <button type="button" class="cat-chip" data-cat="27" aria-pressed="false">Professional Services</button>
-          <button type="button" class="cat-chip" data-cat="28" aria-pressed="false">Manufacturing</button>
-          <button type="button" class="cat-chip" data-cat="29" aria-pressed="false">Wholesale & Distribution</button>
-          <button type="button" class="cat-chip" data-cat="30" aria-pressed="false">Seasonal / Cash-Flow Gap</button>
+      <div class="cat-families" id="cat-grid" role="group" aria-label="Deal categories by family">
+        <div class="cat-family reveal">
+          <div class="cat-family-head"><span class="cat-family-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span><h3 id="cat-family-working-capital">Working Capital</h3><span class="cat-family-count">5 categories</span><span class="cat-family-rule" aria-hidden="true"></span></div>
+          <div class="cat-grid" role="group" aria-labelledby="cat-family-working-capital">
+            <button type="button" class="cat-chip" data-cat="0" aria-pressed="true">MCA / Working Capital</button>
+            <button type="button" class="cat-chip" data-cat="18" aria-pressed="false">Revenue-Based Financing</button>
+            <button type="button" class="cat-chip" data-cat="4" aria-pressed="false">Business Lines of Credit</button>
+            <button type="button" class="cat-chip" data-cat="5" aria-pressed="false">Term Loans</button>
+            <button type="button" class="cat-chip cat-chip-wide" data-cat="30" aria-pressed="false">Seasonal / Cash-Flow Gap</button>
+          </div>
+        </div>
+        <div class="cat-family reveal d1">
+          <div class="cat-family-head"><span class="cat-family-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M4 21h16"/></svg></span><h3 id="cat-family-real-estate">Real Estate</h3><span class="cat-family-count">5 categories</span><span class="cat-family-rule" aria-hidden="true"></span></div>
+          <div class="cat-grid" role="group" aria-labelledby="cat-family-real-estate">
+            <button type="button" class="cat-chip" data-cat="3" aria-pressed="false">Commercial Real Estate</button>
+            <button type="button" class="cat-chip" data-cat="23" aria-pressed="false">Owner-Occupied Real Estate</button>
+            <button type="button" class="cat-chip" data-cat="24" aria-pressed="false">Investor Real Estate</button>
+            <button type="button" class="cat-chip" data-cat="16" aria-pressed="false">Fix-and-Flip</button>
+            <button type="button" class="cat-chip cat-chip-wide" data-cat="17" aria-pressed="false">Bridge Loans</button>
+          </div>
+        </div>
+        <div class="cat-family reveal d2">
+          <div class="cat-family-head"><span class="cat-family-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><h3 id="cat-family-equipment-and-assets">Equipment &amp; Assets</h3><span class="cat-family-count">6 categories</span><span class="cat-family-rule" aria-hidden="true"></span></div>
+          <div class="cat-grid" role="group" aria-labelledby="cat-family-equipment-and-assets">
+            <button type="button" class="cat-chip" data-cat="1" aria-pressed="false">Equipment Financing</button>
+            <button type="button" class="cat-chip" data-cat="25" aria-pressed="false">Heavy Equipment</button>
+            <button type="button" class="cat-chip" data-cat="26" aria-pressed="false">Medical Equipment</button>
+            <button type="button" class="cat-chip" data-cat="19" aria-pressed="false">Inventory Financing</button>
+            <button type="button" class="cat-chip" data-cat="7" aria-pressed="false">Purchase Order Financing</button>
+            <button type="button" class="cat-chip" data-cat="6" aria-pressed="false">Invoice Factoring</button>
+          </div>
+        </div>
+        <div class="cat-family reveal d3">
+          <div class="cat-family-head"><span class="cat-family-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span><h3 id="cat-family-growth-and-special-situations">Growth &amp; Special Situations</h3><span class="cat-family-count">7 categories</span><span class="cat-family-rule" aria-hidden="true"></span></div>
+          <div class="cat-grid" role="group" aria-labelledby="cat-family-growth-and-special-situations">
+            <button type="button" class="cat-chip" data-cat="2" aria-pressed="false">SBA Loans</button>
+            <button type="button" class="cat-chip" data-cat="8" aria-pressed="false">Franchise Financing</button>
+            <button type="button" class="cat-chip" data-cat="9" aria-pressed="false">Startup Financing</button>
+            <button type="button" class="cat-chip" data-cat="21" aria-pressed="false">Acquisition Financing</button>
+            <button type="button" class="cat-chip" data-cat="22" aria-pressed="false">Expansion / Second Location</button>
+            <button type="button" class="cat-chip" data-cat="20" aria-pressed="false">Debt Consolidation / Refinance</button>
+            <button type="button" class="cat-chip cat-chip-wide" data-cat="10" aria-pressed="false">Credit-Challenged Borrowers</button>
+          </div>
+        </div>
+        <div class="cat-family reveal d4">
+          <div class="cat-family-head"><span class="cat-family-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/></svg></span><h3 id="cat-family-industries-we-place">Industries We Place</h3><span class="cat-family-count">8 categories</span><span class="cat-family-rule" aria-hidden="true"></span></div>
+          <div class="cat-grid" role="group" aria-labelledby="cat-family-industries-we-place">
+            <button type="button" class="cat-chip" data-cat="11" aria-pressed="false">Trucking & Transportation</button>
+            <button type="button" class="cat-chip" data-cat="12" aria-pressed="false">Restaurants & Hospitality</button>
+            <button type="button" class="cat-chip" data-cat="13" aria-pressed="false">Healthcare Practices</button>
+            <button type="button" class="cat-chip" data-cat="14" aria-pressed="false">E-commerce & Retail</button>
+            <button type="button" class="cat-chip" data-cat="15" aria-pressed="false">Construction & Contractors</button>
+            <button type="button" class="cat-chip" data-cat="27" aria-pressed="false">Professional Services</button>
+            <button type="button" class="cat-chip" data-cat="28" aria-pressed="false">Manufacturing</button>
+            <button type="button" class="cat-chip" data-cat="29" aria-pressed="false">Wholesale & Distribution</button>
+          </div>
+        </div>
       </div>
       <div class="cat-panel reveal" id="cat-panel" aria-live="polite"></div>
       <p class="cat-fine reveal">Category descriptions are generic deal types the matching engine draws from — not a promise that a specific lender exists for any single deal, and not a guarantee of placement or funding. Real recommendations come from your confirmed deal file inside the platform: exactly 3 profiles, each with the why, names anonymous until you select one.</p>
