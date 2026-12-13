@@ -355,6 +355,76 @@ section[id]{scroll-margin-top:96px}
   .ticker{animation:none}
   #net{display:none}
 }
+
+/* ---------- package 2: explorer, calculator, timeline, comparison ---------- */
+.cat-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.cat-chip{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(17,28,48,.66);color:var(--muted);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:transform .25s,border-color .25s,color .25s,background .25s,box-shadow .25s}
+.cat-chip:hover{transform:translateY(-2px);border-color:var(--line);color:var(--ink)}
+.cat-chip[aria-pressed="true"]{background:linear-gradient(120deg,rgba(212,175,55,.28),rgba(34,211,238,.16));border-color:var(--gold);color:#fff3cf;box-shadow:0 10px 28px rgba(212,175,55,.28)}
+.cat-panel{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,34px);background:linear-gradient(150deg,rgba(212,175,55,.10),rgba(10,17,32,.94) 52%,rgba(34,211,238,.07));backdrop-filter:blur(10px);min-height:190px}
+.cat-panel.swap{animation:unlockIn .45s cubic-bezier(.2,.8,.3,1)}
+.cat-panel .cp-k{color:var(--cyan);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.cat-panel h3{font-family:var(--disp);font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:8px}
+.cat-panel p{color:var(--muted);max-width:76ch;margin-bottom:16px}
+.cat-examples{display:flex;flex-wrap:wrap;gap:8px}
+.cat-examples span{padding:6px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.35);background:rgba(34,211,238,.07);font-size:13px;font-weight:600;color:#a5f3fc}
+.cat-fine{margin-top:16px;font-size:12.5px;color:var(--muted2);max-width:88ch}
+/* calculator */
+.calc{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);background:linear-gradient(155deg,rgba(52,211,153,.09),rgba(10,17,32,.94) 50%,rgba(212,175,55,.08));backdrop-filter:blur(10px)}
+.calc h3{font-family:var(--disp);font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.calc h3 .gold{color:var(--gold2)}
+.calc .calc-intro{color:var(--muted);max-width:72ch;margin-bottom:26px}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:30px}
+@media(min-width:980px){.calc-grid{grid-template-columns:1fr 1fr}}
+.calc-field{margin-bottom:26px}
+.calc-field label{display:flex;justify-content:space-between;gap:14px;font-size:14px;font-weight:700;margin-bottom:10px}
+.calc-field label output{font-family:var(--disp);color:var(--gold2);font-size:17px;white-space:nowrap}
+.calc-field input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--fill,50%),rgba(255,255,255,.14) var(--fill,50%));cursor:pointer}
+.calc-field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(140deg,var(--gold2),var(--gold));border:2px solid #171106;box-shadow:0 6px 18px rgba(212,175,55,.55);cursor:grab}
+.calc-field input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,var(--gold2),var(--gold));border:2px solid #171106;box-shadow:0 6px 18px rgba(212,175,55,.55);cursor:grab}
+.calc-out{display:grid;gap:14px;align-content:start}
+.calc-card{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;background:rgba(4,7,15,.66)}
+.calc-card .cc-l{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.calc-card .cc-n{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.05;background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc-card .cc-s{color:var(--muted);font-size:14px;margin-top:6px}
+.calc-card.hero-card{border-color:rgba(52,211,153,.5);background:linear-gradient(140deg,rgba(52,211,153,.14),rgba(4,7,15,.7))}
+.calc-fine{margin-top:22px;font-size:12.5px;color:var(--muted2);max-width:92ch}
+/* timeline */
+.dayline{margin-top:52px;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:clamp(24px,4vw,42px);background:linear-gradient(160deg,rgba(17,28,48,.82),rgba(7,13,28,.94));backdrop-filter:blur(10px)}
+.dayline h3{font-family:var(--disp);font-size:clamp(23px,3.2vw,32px);font-weight:800;margin-bottom:6px}
+.dayline h3 .gold{color:var(--gold2)}
+.dayline .dl-intro{color:var(--muted);max-width:74ch;margin-bottom:34px}
+.dl-track{position:relative;margin-left:8px}
+.dl-track::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:3px;border-radius:3px;background:rgba(255,255,255,.1)}
+.dl-fill{position:absolute;left:19px;top:8px;width:3px;height:0;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--cyan),var(--emerald));box-shadow:0 0 16px rgba(52,211,153,.65);transition:height 2.6s cubic-bezier(.3,.7,.3,1)}
+.dayline.lit .dl-fill{height:calc(100% - 16px)}
+.dl-step{position:relative;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 30px}
+.dl-step:last-child{padding-bottom:2px}
+.dl-time{position:relative;z-index:1}
+.dl-dot{width:41px;height:41px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:#0a1220;display:grid;place-items:center;font-family:var(--disp);font-size:10.5px;font-weight:800;color:var(--muted);text-align:center;line-height:1.15;transition:all .5s}
+.dayline.lit .dl-dot{border-color:var(--emerald);background:rgba(52,211,153,.16);color:#a7f3d0;box-shadow:0 0 18px rgba(52,211,153,.5)}
+.dl-step:nth-child(3) .dl-dot{transition-delay:.55s}.dl-step:nth-child(4) .dl-dot{transition-delay:1.1s}.dl-step:nth-child(5) .dl-dot{transition-delay:1.65s}.dl-step:nth-child(6) .dl-dot{transition-delay:2.2s}
+.dl-step h4{font-family:var(--disp);font-size:18px;margin-bottom:5px}
+.dl-step h4 .dl-clock{color:var(--gold2)}
+.dl-step p{color:var(--muted);font-size:14.5px;max-width:72ch}
+.dl-step p b{color:var(--ink)}
+@media(max-width:560px){.dl-step{grid-template-columns:52px 1fr;gap:12px}.dl-track::before,.dl-fill{left:15px}.dl-dot{width:33px;height:33px;font-size:9px}}
+/* comparison */
+.vs-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:920px){.vs-grid{grid-template-columns:1fr 1fr}}
+.vs-card{border-radius:22px;padding:clamp(24px,3.6vw,36px);backdrop-filter:blur(10px)}
+.vs-old{border:1px solid rgba(255,255,255,.09);background:rgba(17,28,48,.5)}
+.vs-new{border:1px solid var(--gold);background:linear-gradient(165deg,rgba(212,175,55,.15),rgba(13,22,40,.95) 58%);box-shadow:0 24px 60px rgba(212,175,55,.16)}
+.vs-card .vs-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.vs-old .vs-k{color:var(--muted2)}
+.vs-new .vs-k{color:var(--gold2)}
+.vs-card h3{font-family:var(--disp);font-size:24px;font-weight:800;margin-bottom:20px}
+.vs-card ul{list-style:none;display:grid;gap:15px}
+.vs-card li{position:relative;padding-left:32px;color:var(--muted);font-size:15px}
+.vs-card li b{color:var(--ink)}
+.vs-old li::before{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:rgba(248,113,113,.13) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f87171' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/10px no-repeat}
+.vs-new li::before{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:rgba(52,211,153,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/11px no-repeat}
+
 </style>
 </head>
 <body>
@@ -369,6 +439,7 @@ section[id]{scroll-margin-top:96px}
     <nav aria-label="Primary">
       <a class="nl" href="#how">How It Works</a>
       <a class="nl" href="#demo">Live Demo</a>
+      <a class="nl" href="#categories">Categories</a>
       <a class="nl" href="#lunadesk">Luna Desk™</a>
       <a class="nl" href="#protection">Protection</a>
       <a class="nl" href="#plans">Plans</a>
@@ -562,6 +633,50 @@ section[id]{scroll-margin-top:96px}
     </div>
   </div>
 
+<!-- CATEGORY EXPLORER -->
+  <section id="categories">
+    <div class="wrap">
+      <p class="eyebrow reveal">31 categories</p>
+      <h2 class="reveal">Tap a category. See what <span class="gold">lands there.</span></h2>
+      <p class="sec-intro reveal">The matching engine draws from <b>695 active lender records across 31 categories</b>. Tap any category to see the kinds of deals that live there — the database itself stays protected, so what you see here is the shape of the deal, never the lender.</p>
+      <div class="cat-grid reveal" id="cat-grid" role="group" aria-label="Deal categories">
+          <button type="button" class="cat-chip" data-cat="0" aria-pressed="true">MCA / Working Capital</button>
+          <button type="button" class="cat-chip" data-cat="1" aria-pressed="false">Equipment Financing</button>
+          <button type="button" class="cat-chip" data-cat="2" aria-pressed="false">SBA Loans</button>
+          <button type="button" class="cat-chip" data-cat="3" aria-pressed="false">Commercial Real Estate</button>
+          <button type="button" class="cat-chip" data-cat="4" aria-pressed="false">Business Lines of Credit</button>
+          <button type="button" class="cat-chip" data-cat="5" aria-pressed="false">Term Loans</button>
+          <button type="button" class="cat-chip" data-cat="6" aria-pressed="false">Invoice Factoring</button>
+          <button type="button" class="cat-chip" data-cat="7" aria-pressed="false">Purchase Order Financing</button>
+          <button type="button" class="cat-chip" data-cat="8" aria-pressed="false">Franchise Financing</button>
+          <button type="button" class="cat-chip" data-cat="9" aria-pressed="false">Startup Financing</button>
+          <button type="button" class="cat-chip" data-cat="10" aria-pressed="false">Credit-Challenged Borrowers</button>
+          <button type="button" class="cat-chip" data-cat="11" aria-pressed="false">Trucking & Transportation</button>
+          <button type="button" class="cat-chip" data-cat="12" aria-pressed="false">Restaurants & Hospitality</button>
+          <button type="button" class="cat-chip" data-cat="13" aria-pressed="false">Healthcare Practices</button>
+          <button type="button" class="cat-chip" data-cat="14" aria-pressed="false">E-commerce & Retail</button>
+          <button type="button" class="cat-chip" data-cat="15" aria-pressed="false">Construction & Contractors</button>
+          <button type="button" class="cat-chip" data-cat="16" aria-pressed="false">Fix-and-Flip</button>
+          <button type="button" class="cat-chip" data-cat="17" aria-pressed="false">Bridge Loans</button>
+          <button type="button" class="cat-chip" data-cat="18" aria-pressed="false">Revenue-Based Financing</button>
+          <button type="button" class="cat-chip" data-cat="19" aria-pressed="false">Inventory Financing</button>
+          <button type="button" class="cat-chip" data-cat="20" aria-pressed="false">Debt Consolidation / Refinance</button>
+          <button type="button" class="cat-chip" data-cat="21" aria-pressed="false">Acquisition Financing</button>
+          <button type="button" class="cat-chip" data-cat="22" aria-pressed="false">Expansion / Second Location</button>
+          <button type="button" class="cat-chip" data-cat="23" aria-pressed="false">Owner-Occupied Real Estate</button>
+          <button type="button" class="cat-chip" data-cat="24" aria-pressed="false">Investor Real Estate</button>
+          <button type="button" class="cat-chip" data-cat="25" aria-pressed="false">Heavy Equipment</button>
+          <button type="button" class="cat-chip" data-cat="26" aria-pressed="false">Medical Equipment</button>
+          <button type="button" class="cat-chip" data-cat="27" aria-pressed="false">Professional Services</button>
+          <button type="button" class="cat-chip" data-cat="28" aria-pressed="false">Manufacturing</button>
+          <button type="button" class="cat-chip" data-cat="29" aria-pressed="false">Wholesale & Distribution</button>
+          <button type="button" class="cat-chip" data-cat="30" aria-pressed="false">Seasonal / Cash-Flow Gap</button>
+      </div>
+      <div class="cat-panel reveal" id="cat-panel" aria-live="polite"></div>
+      <p class="cat-fine reveal">Category descriptions are generic deal types the matching engine draws from — not a promise that a specific lender exists for any single deal, and not a guarantee of placement or funding. Real recommendations come from your confirmed deal file inside the platform: exactly 3 profiles, each with the why, names anonymous until you select one.</p>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section id="how">
     <div class="wrap">
@@ -665,6 +780,20 @@ section[id]{scroll-margin-top:96px}
         <article class="dcard reveal d1"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div class="k">Voice</div><h3>Dictate the deal</h3><p>Talk the deal in and Luna Desk™ transcribes it into the file for your review before anything saves. Hear your pending approvals read aloud when your hands are busy — the approval itself always takes your tap. Call-in phone access is coming soon.</p></article>
         <article class="dcard reveal d2"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.5-3-1.5-1.8 0-3 1-3 2.3 0 3.1 6 1.7 6 4.2 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.7"/></svg></div><div class="k">Commissions</div><h3>Know what you're owed</h3><p>Every funded deal tracks its commission — expected versus received, per deal and per funder. No more spreadsheets, no more guessing what a funder still owes you.</p></article>
       </div>
+
+      <div class="dayline reveal" id="dayline">
+        <p class="eyebrow">A day with Luna Desk™</p>
+        <h3>She works the file. <span class="gold">You keep the decisions.</span></h3>
+        <p class="dl-intro">One ordinary day, start to finish. Luna Desk™ does the chasing, collecting, and packaging — every client-facing move waits for your approval, and every send is logged.</p>
+        <div class="dl-track">
+          <div class="dl-fill" aria-hidden="true"></div>
+          <div class="dl-step"><div class="dl-time"><span class="dl-dot">8:00<br>AM</span></div><div><h4><span class="dl-clock">8:00 AM</span> — Reactivation campaign, ready for your approval</h4><p>Luna Desk™ builds the campaign from your previous-client list — email first, texting only where consent is on file, opt-outs honored immediately. <b>Nothing sends until you approve it</b>, and every send is logged with a real sent or failed status.</p></div></div>
+          <div class="dl-step"><div class="dl-time"><span class="dl-dot">9:00<br>AM</span></div><div><h4><span class="dl-clock">9:00 AM</span> — A reply opens an intake, docs start collecting</h4><p>A past client answers, an intake opens automatically, and Luna Desk™ gathers the deal basics and bank statements into the file. The file feeds the same AI Underwriting and matching — <b>with you confirming the parameters before anything runs</b>.</p></div></div>
+          <div class="dl-step"><div class="dl-time"><span class="dl-dot">12:00<br>PM</span></div><div><h4><span class="dl-clock">12:00 PM</span> — Submission package assembled, you approve</h4><p>You pick the lender from your 3 recommendations, that one identity unlocks and is logged, and Luna Desk™ assembles the standardized package — appointment and ISO signup step first if needed, so it never goes out cold. <b>Nothing is recorded as sent until you approve the package.</b> Portal submissions are prepared for you to send.</p></div></div>
+          <div class="dl-step"><div class="dl-time"><span class="dl-dot">3:00<br>PM</span></div><div><h4><span class="dl-clock">3:00 PM</span> — Terms alert lands with you first</h4><p>The funder approves and the terms come to you — not your client. <b>Nothing reaches your client until you approve the terms.</b> Then they go out on your approval, and Luna Desk™ collects what's needed to close.</p></div></div>
+          <div class="dl-step"><div class="dl-time"><span class="dl-dot">5:00<br>PM</span></div><div><h4><span class="dl-clock">5:00 PM</span> — Pipeline updated toward Funded, commission tracked</h4><p>The deal moves Submitted → In Review → Term Sheet → Funded inside the platform, the contract is tracked through Funded, and your commission — expected versus received, per deal and per funder — is on the record. Texting stays queued, not live, until it's wired; email does the work today, on your approval.</p></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -683,6 +812,84 @@ section[id]{scroll-margin-top:96px}
           <span><b>1</b> unlock per deal</span>
           <span><b>Every</b> release logged</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+<!-- OLD WAY vs LUMINA WAY -->
+  <section id="compare">
+    <div class="wrap">
+      <p class="eyebrow reveal">The difference</p>
+      <h2 class="reveal">The old way vs <span class="gold">the Lumina way</span></h2>
+      <p class="sec-intro reveal">Every broker knows the old way. It's how deals with no home stay homeless.</p>
+      <div class="vs-grid">
+        <article class="vs-card vs-old reveal">
+          <div class="vs-k">The old way</div>
+          <h3>Guessing, blasting, chasing</h3>
+          <ul>
+            <li><b>Spreadsheets and stale lender lists</b> — half the contacts moved on, the other half changed their box.</li>
+            <li><b>Blasting the deal to groups</b> and hoping a stranger's reply is real, current, and honest.</li>
+            <li><b>Guessing who funds what</b> — submitting cold, burning the client, and learning by decline.</li>
+            <li><b>Chasing docs by hand</b> — bank statements, stipulations, follow-ups, all on your time.</li>
+            <li><b>Signup paperwork from zero</b> with every new funder, and commissions tracked in your head.</li>
+          </ul>
+        </article>
+        <article class="vs-card vs-new reveal d1">
+          <div class="vs-k">The Lumina way</div>
+          <h3>Matched, protected, worked</h3>
+          <ul>
+            <li><b>Exactly 3 recommendations with the why</b> — drawn from 695 active lender records across 31 categories.</li>
+            <li><b>A protected database</b> — never browsable, searchable, or exportable, so your edge survives.</li>
+            <li><b>One lender unlocked per deal, logged</b> — you build the relationship; the map stays valuable.</li>
+            <li><b>Luna Desk™ chases, collects, and packages</b> — reactivation to Funded, on your approval at every step.</li>
+            <li><b>One ISO profile, done once</b> — plus commission tracking, expected versus received, per deal and per funder.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAD DEAL CALCULATOR -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="calc reveal">
+        <p class="eyebrow">Run your own numbers</p>
+        <h3>What a dead deal <span class="gold">costs you</span></h3>
+        <p class="calc-intro">Move the sliders to your real month. This is your math, on your numbers — an illustrative estimate of the commission sitting in deals that never found a home.</p>
+        <div class="calc-grid">
+          <div>
+            <div class="calc-field">
+              <label for="calc-deals">Deals a month with no home <output id="calc-deals-out" for="calc-deals">8</output></label>
+              <input type="range" id="calc-deals" min="1" max="40" step="1" value="8" aria-describedby="calc-assumptions">
+            </div>
+            <div class="calc-field">
+              <label for="calc-commission">Average commission per funded deal <output id="calc-commission-out" for="calc-commission">$3,500</output></label>
+              <input type="range" id="calc-commission" min="500" max="20000" step="250" value="3500" aria-describedby="calc-assumptions">
+            </div>
+            <div class="calc-field">
+              <label for="calc-placed">Share of those you place today <output id="calc-placed-out" for="calc-placed">25%</output></label>
+              <input type="range" id="calc-placed" min="0" max="90" step="5" value="25" aria-describedby="calc-assumptions">
+            </div>
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <div class="calc-card hero-card">
+              <div class="cc-l">Estimated commission left on the table</div>
+              <div class="cc-n" id="calc-monthly">$21,000</div>
+              <div class="cc-s" id="calc-monthly-sub">per month, on the deals that don't land</div>
+            </div>
+            <div class="calc-card">
+              <div class="cc-l">Over a year</div>
+              <div class="cc-n" id="calc-yearly">$252,000</div>
+              <div class="cc-s">if the same month repeats twelve times</div>
+            </div>
+            <div class="calc-card">
+              <div class="cc-l">One extra funded deal covers</div>
+              <div class="cc-n" id="calc-cover">23 months</div>
+              <div class="cc-s" id="calc-cover-sub">of Founding Broker at $149/mo — one deal, nearly two years of platform</div>
+            </div>
+          </div>
+        </div>
+        <p class="calc-fine" id="calc-assumptions"><b>Assumptions, plainly:</b> monthly estimate = deals with no home × (1 − share you place today) × your average commission. Yearly is that month × 12. Coverage = your average commission ÷ $149. Every number here is yours — you set the sliders. This is an illustrative estimate only, not a guarantee of income, placement, or results; lenders make their own decisions and no funding outcome is guaranteed. Nothing here is legal or financial advice.</p>
       </div>
     </div>
   </section>
@@ -913,6 +1120,85 @@ section[id]{scroll-margin-top:96px}
       else if (!raf) step();
     });
   }
+
+  /* ---------- package 2: category explorer ---------- */
+  var CATS = [{"name": "MCA / Working Capital", "desc": "Fast working-capital deals where speed and cash flow matter more than perfect credit \u2014 the classic deal with no home at a bank.", "ex": ["Daily/weekly revenue deals", "Restocking & payroll gaps", "Credit-challenged merchants"]}, {"name": "Equipment Financing", "desc": "Deals secured by the equipment itself \u2014 the asset carries the file when the balance sheet can't.", "ex": ["Trucks & trailers", "Restaurant equipment", "Machinery & tools"]}, {"name": "SBA Loans", "desc": "Government-backed deals for established borrowers who can document their way through a longer process.", "ex": ["Business acquisition", "Owner-occupied real estate", "Expansion capital"]}, {"name": "Commercial Real Estate", "desc": "Property-backed deals where the building, the lease, or the equity tells the story.", "ex": ["Retail & mixed-use", "Industrial & warehouse", "Refinance with cash out"]}, {"name": "Business Lines of Credit", "desc": "Revolving access for borrowers who need to draw, repay, and draw again as cash flow moves.", "ex": ["Seasonal swings", "Inventory cycles", "Bridge to receivables"]}, {"name": "Term Loans", "desc": "Fixed-payment deals for borrowers with the revenue history to support a schedule.", "ex": ["Growth projects", "Debt consolidation", "Equipment + working capital"]}, {"name": "Invoice Factoring", "desc": "Deals funded against unpaid invoices \u2014 the customer's credit carries the file, not the borrower's.", "ex": ["Staffing & trucking invoices", "B2B receivables", "Slow-pay customers"]}, {"name": "Purchase Order Financing", "desc": "Deals where a confirmed order needs funding before the goods ship or the invoice exists.", "ex": ["Import orders", "Large retail orders", "Supplier deposits"]}, {"name": "Franchise Financing", "desc": "Deals tied to a franchise flag \u2014 new units, resales, remodels, and multi-unit growth.", "ex": ["New franchise units", "Resale purchases", "Remodel requirements"]}, {"name": "Startup Financing", "desc": "Deals with little or no operating history, where the owner profile and the plan carry the file.", "ex": ["Pre-revenue owners", "New locations", "Owner-credit-led deals"]}, {"name": "Credit-Challenged Borrowers", "desc": "Deals where the credit score closed the bank door but the cash flow still works.", "ex": ["Prior defaults or liens", "Thin credit files", "Revenue-led underwriting"]}, {"name": "Trucking & Transportation", "desc": "Fleet and owner-operator deals where the trucks, contracts, and receivables drive placement.", "ex": ["Tractor & trailer purchases", "Fleet expansion", "Fuel & maintenance gaps"]}, {"name": "Restaurants & Hospitality", "desc": "Food, beverage, and lodging deals \u2014 high-volume, cash-heavy, and often bank-shy industries.", "ex": ["Second locations", "Kitchen build-outs", "Seasonal cash flow"]}, {"name": "Healthcare Practices", "desc": "Medical, dental, veterinary, and care-business deals with equipment and receivables in the mix.", "ex": ["Practice acquisition", "Medical equipment", "Working capital"]}, {"name": "E-commerce & Retail", "desc": "Online and storefront deals where inventory turns and platform revenue tell the story.", "ex": ["Inventory buys", "Ad-spend scaling", "Storefront expansion"]}, {"name": "Construction & Contractors", "desc": "Project-based deals where contracts, bonding, and payment timing decide placement.", "ex": ["Equipment & vehicles", "Materials ahead of draws", "Crew expansion"]}, {"name": "Fix-and-Flip", "desc": "Short-term property deals bought, renovated, and resold \u2014 speed and exit strategy carry the file.", "ex": ["Purchase + rehab", "Wholesale assignments", "Rental conversions"]}, {"name": "Bridge Loans", "desc": "Short-term deals that buy time between one event and the next \u2014 a sale, a refinance, a closing.", "ex": ["Closing gaps", "Time-sensitive purchases", "Refinance runway"]}, {"name": "Revenue-Based Financing", "desc": "Deals repaid as a share of revenue, built for businesses with strong sales and uneven months.", "ex": ["Subscription revenue", "E-commerce sales", "Seasonal businesses"]}, {"name": "Inventory Financing", "desc": "Deals secured by stock on the shelves, timed around buying cycles and sell-through.", "ex": ["Holiday stocking", "Wholesale inventory", "Floor-plan style needs"]}, {"name": "Debt Consolidation / Refinance", "desc": "Deals that replace expensive stacked positions with one cleaner payment \u2014 when the numbers support it.", "ex": ["Stacked advance payoff", "Rate-and-term refinance", "Payment reduction"]}, {"name": "Acquisition Financing", "desc": "Deals to buy an existing business, where the target's cash flow is the underwriting.", "ex": ["Main-street acquisitions", "Partner buyouts", "Succession purchases"]}, {"name": "Expansion / Second Location", "desc": "Growth deals for operators opening the next door, territory, or route.", "ex": ["Second locations", "New territories", "Capacity expansion"]}, {"name": "Owner-Occupied Real Estate", "desc": "Deals where the business buys the building it operates from and builds equity instead of paying rent.", "ex": ["Building purchases", "Rent-to-own transitions", "Refinance to own"]}, {"name": "Investor Real Estate", "desc": "Rental-property deals underwritten on the property's income and the investor's track record.", "ex": ["Single-family rentals", "Small multifamily", "Portfolio refinance"]}, {"name": "Heavy Equipment", "desc": "Yellow-iron deals \u2014 excavators, loaders, cranes \u2014 where the machine's value anchors the file.", "ex": ["Excavation equipment", "Cranes & lifts", "Fleet replacement"]}, {"name": "Medical Equipment", "desc": "Equipment deals for practices and clinics where the device generates the revenue that repays it.", "ex": ["Imaging & diagnostics", "Dental operatories", "Aesthetic devices"]}, {"name": "Professional Services", "desc": "Law, accounting, agency, and consulting deals where receivables and reputation carry the file.", "ex": ["Partner buy-ins", "Case-cost funding", "Growth hiring"]}, {"name": "Manufacturing", "desc": "Production deals \u2014 machinery, materials, and contracts \u2014 for makers scaling output.", "ex": ["Production lines", "Raw-material buys", "Contract fulfillment"]}, {"name": "Wholesale & Distribution", "desc": "Deals moving goods through warehouses, where inventory and receivables cycle fast.", "ex": ["Warehouse stocking", "Receivables gaps", "Fleet & logistics"]}, {"name": "Seasonal / Cash-Flow Gap", "desc": "Deals that smooth the slow months for businesses that earn in seasons.", "ex": ["Tourism & landscaping", "Holiday retail", "Tax-season firms"]}];
+  var catGrid = document.getElementById("cat-grid");
+  var catPanel = document.getElementById("cat-panel");
+  function renderCat(i){
+    var c = CATS[i]; if (!c || !catPanel) return;
+    catPanel.innerHTML = '<div class="cp-k">Category ' + (i+1) + ' of 31</div><h3>' + c.name + '</h3><p>' + c.desc + '</p>' +
+      '<div class="cat-examples">' + c.ex.map(function(e){ return '<span>' + e + '</span>'; }).join("") + '</div>';
+    catPanel.classList.remove("swap"); void catPanel.offsetWidth; catPanel.classList.add("swap");
+  }
+  if (catGrid) {
+    catGrid.addEventListener("click", function(ev){
+      var btn = ev.target.closest(".cat-chip"); if (!btn) return;
+      catGrid.querySelectorAll(".cat-chip").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      renderCat(parseInt(btn.getAttribute("data-cat"),10) || 0);
+    });
+    renderCat(0);
+  }
+
+  /* ---------- package 2: dead-deal calculator ---------- */
+  var calcIds = ["calc-deals","calc-commission","calc-placed"];
+  var calcEls = calcIds.map(function(id){ return document.getElementById(id); });
+  function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  var calcShown = {monthly:0, yearly:0, cover:0};
+  function tweenNum(key, target, el, fmt){
+    if (!el) return;
+    if (reduced) { calcShown[key] = target; el.textContent = fmt(target); return; }
+    var from = calcShown[key], t0 = null, dur = 550;
+    function frame(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var v = from + (target - from) * (1 - Math.pow(1 - p, 3));
+      el.textContent = fmt(v);
+      if (p < 1) requestAnimationFrame(frame); else calcShown[key] = target;
+    }
+    requestAnimationFrame(frame);
+  }
+  function runCalc(){
+    if (calcEls.some(function(e){ return !e; })) return;
+    var deals = +calcEls[0].value, comm = +calcEls[1].value, placed = +calcEls[2].value;
+    calcEls.forEach(function(e){
+      var pct = (e.value - e.min) / (e.max - e.min) * 100;
+      e.style.setProperty("--fill", pct + "%");
+    });
+    document.getElementById("calc-deals-out").textContent = deals;
+    document.getElementById("calc-commission-out").textContent = money(comm);
+    document.getElementById("calc-placed-out").textContent = placed + "%";
+    var monthly = deals * (1 - placed/100) * comm;
+    var coverMonths = comm / 149;
+    tweenNum("monthly", monthly, document.getElementById("calc-monthly"), money);
+    tweenNum("yearly", monthly * 12, document.getElementById("calc-yearly"), money);
+    tweenNum("cover", coverMonths, document.getElementById("calc-cover"), function(v){
+      return (v >= 12 ? Math.round(v) + " months" : (Math.round(v*10)/10) + " months");
+    });
+    var sub = document.getElementById("calc-cover-sub");
+    if (sub) sub.textContent = coverMonths >= 24
+      ? "of Founding Broker at $149/mo — one deal, " + (Math.round(coverMonths/12*10)/10) + " years of platform"
+      : coverMonths >= 12
+        ? "of Founding Broker at $149/mo — one deal, over a year of platform"
+        : "of Founding Broker at $149/mo";
+    var msub = document.getElementById("calc-monthly-sub");
+    if (msub) msub.textContent = "per month across roughly " + (Math.round(deals * (1 - placed/100) * 10)/10) + " unplaced deals, on your numbers";
+  }
+  calcEls.forEach(function(e){ if (e) e.addEventListener("input", runCalc); });
+  runCalc();
+
+  /* ---------- package 2: day-in-the-life timeline light-up ---------- */
+  var dayline = document.getElementById("dayline");
+  if (dayline) {
+    if ("IntersectionObserver" in window && !reduced) {
+      var dio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting){ dayline.classList.add("lit"); dio.unobserve(dayline); } });
+      }, {threshold:.18});
+      dio.observe(dayline);
+    } else { dayline.classList.add("lit"); }
+  }
+
 })();
 </script>
 
