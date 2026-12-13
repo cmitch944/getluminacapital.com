@@ -137,6 +137,16 @@ h1 .gold{background:linear-gradient(94deg,var(--gold) 10%,var(--gold2) 45%,#fff3
   .pipe-mini{gap:4px;font-size:10.5px}
   .pipe-mini span{padding:3px 7px}
 }
+/* Desktop/tablet: floating cards sit fully clear of the Luna widget —
+   fc-1/fc-2 in the band above it, fc-3 centered in the band below it,
+   so no card covers the Luna Live™ pill or the subscribe/email links.
+   Zone margins reserve those bands (incl. the 11px float animation). */
+@media(min-width:641px){
+  .luna-zone{margin-top:84px;margin-bottom:118px}
+  .fc-1{top:-76px;left:-10px}
+  .fc-2{top:-76px;bottom:auto;right:-10px}
+  .fc-3{bottom:-104px;left:0;right:0;width:fit-content;margin:0 auto}
+}
 .pipe-mini{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap;margin-top:6px}
 .pipe-mini span{padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);white-space:nowrap}
 .pipe-mini span.on{color:#04150d;background:var(--emerald);border-color:var(--emerald)}
