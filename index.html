@@ -259,6 +259,90 @@ footer ul{margin-left:18px}
 footer li{margin-bottom:6px}
 .fine{font-size:12.5px;color:var(--muted2);margin-top:14px}
 
+
+/* ---------- enhancements: progress, demo, faq, dock, seats ---------- */
+html{scroll-padding-top:96px}
+section[id]{scroll-margin-top:96px}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--emerald));box-shadow:0 0 12px rgba(212,175,55,.8)}
+/* demo */
+.demo{margin-top:52px;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);background:linear-gradient(155deg,rgba(212,175,55,.10),rgba(10,17,32,.94) 48%,rgba(34,211,238,.07));backdrop-filter:blur(10px);overflow:hidden;position:relative}
+.demo h3{font-family:var(--disp);font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.demo h3 .gold{color:var(--gold2)}
+.demo .demo-intro{color:var(--muted);max-width:72ch;margin-bottom:8px}
+.demo .demo-label{display:inline-block;margin:10px 0 24px;padding:7px 13px;border-radius:999px;border:1px solid rgba(94,234,212,.4);background:rgba(34,211,238,.08);color:#a5f3fc;font-size:12.5px;font-weight:600}
+.demo-grid{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:980px){.demo-grid{grid-template-columns:.92fr 1.08fr}}
+.demo-form{display:grid;grid-template-columns:1fr;gap:14px;align-content:start}
+@media(min-width:560px){.demo-form{grid-template-columns:1fr 1fr}}
+.demo-form .field{display:flex;flex-direction:column;gap:7px}
+.demo-form label{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan)}
+.demo-form select{appearance:none;width:100%;padding:13px 40px 13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(4,7,15,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0d47c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 13px center/16px no-repeat;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer}
+.demo-form select:focus{border-color:var(--gold);outline:2px solid rgba(212,175,55,.35);outline-offset:1px}
+.demo-run{grid-column:1/-1;border:0;cursor:pointer;font-family:var(--sans)}
+.demo-run[disabled]{opacity:.6;cursor:wait;transform:none}
+.demo-stage{border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(4,7,15,.66);padding:22px;min-height:300px}
+.demo-status{font-family:var(--disp);font-weight:700;font-size:16px;margin-bottom:16px;color:var(--ink)}
+.demo-status .scan-n{color:var(--gold2)}
+.demo-steps{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.demo-steps li{display:flex;gap:11px;align-items:flex-start;color:var(--muted2);font-size:14.5px;transition:color .3s}
+.demo-steps .ds-ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.22);display:grid;place-items:center;margin-top:1px}
+.demo-steps .ds-ic svg{width:12px;height:12px;stroke:transparent;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.demo-steps li.active{color:var(--ink)}
+.demo-steps li.active .ds-ic{border-color:var(--cyan);box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:pulseDot 1.6s infinite}
+.demo-steps li.done{color:var(--muted)}
+.demo-steps li.done .ds-ic{border-color:var(--emerald);background:rgba(52,211,153,.16)}
+.demo-steps li.done .ds-ic svg{stroke:var(--emerald)}
+.demo-params{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.demo-params span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(212,175,55,.08);font-size:13px;font-weight:600;color:var(--gold2);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.demo-params span.in{opacity:1;transform:none}
+.demo-results{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.demo-results{grid-template-columns:repeat(3,1fr)}}
+.match-card{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;background:linear-gradient(165deg,rgba(20,32,56,.9),rgba(8,13,26,.95));opacity:0;transform:translateY(22px) scale(.98);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.3,1),border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+.match-card.in{opacity:1;transform:none}
+.match-card.selected{border-color:var(--emerald);box-shadow:0 0 0 1px var(--emerald),0 18px 44px rgba(52,211,153,.22)}
+.match-card .mc-rank{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:7px}
+.match-card h4{font-family:var(--disp);font-size:17px;line-height:1.3;margin-bottom:10px}
+.match-card ul{list-style:none;color:var(--muted);font-size:13.5px;display:grid;gap:7px;margin-bottom:14px}
+.match-card li{padding-left:20px;position:relative}
+.match-card li::before{content:"";position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:50%;background:rgba(52,211,153,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/9px no-repeat}
+.match-lock{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted2);border-top:1px dashed rgba(255,255,255,.14);padding-top:12px;margin-bottom:14px}
+.match-lock svg{flex:0 0 auto;width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:2;stroke-linecap:round;margin-top:2px}
+.match-select{margin-top:auto;width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(212,175,55,.1);color:var(--gold2);font-family:var(--sans);font-weight:700;font-size:14px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.match-select:hover{background:rgba(212,175,55,.22);transform:translateY(-1px)}
+.match-card.selected .match-select{background:linear-gradient(120deg,#059669,var(--emerald));color:#04150d;border-color:transparent}
+.demo-unlock{display:none;margin-top:18px;border:1px solid rgba(52,211,153,.45);border-left:4px solid var(--emerald);border-radius:14px;padding:18px 20px;background:linear-gradient(120deg,rgba(52,211,153,.12),rgba(34,211,238,.05));font-size:15px;color:var(--ink)}
+.demo-unlock.show{display:block;animation:unlockIn .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes unlockIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.demo-unlock b{color:#6ee7b7}
+.demo-unlock .pipe-mini{margin-top:12px;flex-wrap:wrap;white-space:normal}
+.demo-fine{margin-top:20px;font-size:12.5px;color:var(--muted2);max-width:88ch}
+/* faq */
+.faq{max-width:880px}
+.faq-item{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:var(--card);backdrop-filter:blur(10px);margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:19px 22px;background:none;border:0;color:var(--ink);font-family:var(--disp);font-size:16.5px;font-weight:700;cursor:pointer}
+.faq-q .faq-ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s,background .35s}
+.faq-q .faq-ic svg{width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.faq-item.open .faq-ic{transform:rotate(180deg);background:rgba(212,175,55,.14)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.3,1)}
+.faq-a p{padding:0 22px 20px;color:var(--muted);font-size:15px;max-width:76ch}
+.faq-a b{color:var(--ink)}
+/* seats */
+.seats{margin:16px 0 4px}
+.seats .seat-dots{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.seats .seat-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);background:rgba(212,175,55,.12);box-shadow:0 0 10px rgba(212,175,55,.25)}
+.seats p{font-size:13px;color:var(--muted)}
+.seats p b{color:var(--gold2)}
+.closing .seats{display:flex;flex-direction:column;align-items:center;margin:6px auto 26px}
+/* luna dock */
+#luna-dock{position:fixed;right:18px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:1px solid rgba(52,211,153,.55);background:linear-gradient(120deg,rgba(6,40,28,.94),rgba(10,17,32,.96));color:#d1fae5;font-family:var(--sans);font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 26px rgba(52,211,153,.28);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.3,1)}
+#luna-dock.show{opacity:1;transform:none;pointer-events:auto}
+#luna-dock:hover{transform:translateY(-2px)}
+#luna-dock .dock-dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulseDot 2s infinite}
+@media(max-width:560px){#luna-dock{right:14px;bottom:14px;padding:12px 16px;font-size:13.5px}}
+.back-top{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);text-decoration:none;font-size:13.5px;font-weight:700;transition:background .25s,transform .25s}
+.back-top:hover{background:rgba(212,175,55,.12);transform:translateY(-2px)}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
 .reveal.in{opacity:1;transform:none}
@@ -274,6 +358,7 @@ footer li{margin-bottom:6px}
 </style>
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"></div>
 <div class="grid-overlay" aria-hidden="true"></div>
 <canvas id="net" aria-hidden="true"></canvas>
@@ -283,9 +368,11 @@ footer li{margin-bottom:6px}
     <a class="brand" href="#top">Lumina <b>Capital</b><span class="dot" aria-hidden="true"></span></a>
     <nav aria-label="Primary">
       <a class="nl" href="#how">How It Works</a>
+      <a class="nl" href="#demo">Live Demo</a>
       <a class="nl" href="#lunadesk">Luna Desk™</a>
       <a class="nl" href="#protection">Protection</a>
       <a class="nl" href="#plans">Plans</a>
+      <a class="nl" href="#faq">FAQ</a>
       <a class="btn btn-gold btn-sm nav-cta" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Founding Broker →</a>
     </nav>
   </div>
@@ -504,6 +591,62 @@ footer li{margin-bottom:6px}
     </div>
   </section>
 
+
+  <!-- INTERACTIVE DEAL DEMO -->
+  <section id="demo">
+    <div class="wrap">
+      <div class="demo reveal">
+        <p class="eyebrow">Interactive demo</p>
+        <h3>See a deal <span class="gold">find its home</span></h3>
+        <p class="demo-intro">Pick the shape of a deal and watch the flow: the file goes in, AI Underwriting extracts the parameters, the engine scans the database, and exactly 3 anonymous lender profiles come back — each with the why.</p>
+        <span class="demo-label">Illustrative demo — sample profiles, not real recommendations or offers. Real matching runs on your confirmed deal file inside the platform.</span>
+        <div class="demo-grid">
+          <form class="demo-form" id="demo-form">
+            <div class="field">
+              <label for="demo-industry">Industry</label>
+              <select id="demo-industry" name="industry">
+                <option>Restaurant</option><option>Trucking</option><option>Retail</option><option>Construction</option>
+                <option>E-commerce</option><option>Healthcare</option><option>Auto Repair</option><option>Salon/Spa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="demo-amount">Amount needed</label>
+              <select id="demo-amount" name="amount">
+                <option>Under $50K</option><option selected>$50K–$150K</option><option>$150K–$500K</option><option>$500K+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="demo-time">Time in business</label>
+              <select id="demo-time" name="time">
+                <option>Under 1 year</option><option selected>1–3 years</option><option>3–5 years</option><option>5+ years</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="demo-credit">Credit grade</label>
+              <select id="demo-credit" name="credit">
+                <option>Challenged</option><option selected>Fair</option><option>Good</option><option>Excellent</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold demo-run" id="demo-run">Run the match →</button>
+          </form>
+          <div class="demo-stage">
+            <p class="demo-status" id="demo-status" aria-live="polite">Your deal file is ready when you are.</p>
+            <ol class="demo-steps" id="demo-steps">
+              <li data-step="upload"><span class="ds-ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Deal file uploaded</span></li>
+              <li data-step="extract"><span class="ds-ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>AI Underwriting extracts the parameters — you confirm them</span></li>
+              <li data-step="scan"><span class="ds-ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Scanning <b>695</b> active lender records across <b>31</b> categories</span></li>
+              <li data-step="match"><span class="ds-ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Exactly 3 recommendations, each with the why</span></li>
+            </ol>
+            <div class="demo-params" id="demo-params" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="demo-results" id="demo-results" aria-live="polite"></div>
+        <div class="demo-unlock" id="demo-unlock" aria-live="polite"></div>
+        <p class="demo-fine">Sample profiles only — lender types are illustrative, indicative profile language is not an offer, and no funding outcome is guaranteed. Inside Lumina Capital, matching runs on the parameters you confirm from a real deal file, names stay anonymous until you select one lender, and that single identity release is logged.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- LUNA DESK -->
   <section id="lunadesk">
     <div class="wrap">
@@ -556,6 +699,10 @@ footer li{margin-bottom:6px}
           <div class="tag">Founding Broker — first 10 only</div>
           <div class="price">$149<span>/mo</span></div>
           <p class="plan-sub">Locked at this rate while your subscription stays active.</p>
+          <div class="seats" aria-label="10 founding seats">
+            <div class="seat-dots" aria-hidden="true"><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span></div>
+            <p><b>10 founding seats</b> — $149/mo locked while your subscription stays active.</p>
+          </div>
           <ul>
             <li>25 deal submissions / month</li>
             <li>Exactly 3 recommendations per deal, with the why</li>
@@ -596,11 +743,35 @@ footer li{margin-bottom:6px}
     </div>
   </section>
 
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow reveal">Questions</p>
+      <h2 class="reveal">Straight answers, <span class="gold">no pitch</span></h2>
+      <p class="sec-intro reveal">How the matching works, what Luna Desk™ will and won't do, and what it costs.</p>
+      <div class="faq">
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">How does the matching work?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>You upload the deal file. AI Underwriting extracts the parameters that decide placement — amount, industry, credit grade, time in business, and the rest — and <b>you confirm them</b> before anything runs. The engine then returns <b>exactly 3 lender recommendations with the why</b>, drawn from 695 active lender records across 31 categories.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">Why are lender names anonymous?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>Because a database anyone can copy is worth nothing within a month. Recommendations are profiles first — lender type, fit, deal-size band, credit grades served, indicative ranges, HQ region. <b>The database is never browsable, searchable, or exportable</b>, so the asset, and your edge as a subscriber, survives.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">What happens after I select a lender?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>Only then is that <b>one lender's identity and public contact route released</b> — in-platform, for that deal, and logged. Luna Desk™ assembles the submission package, nothing moves without your approval, and you track the deal from Submitted to Funded inside the platform.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">What does Luna Desk™ do — and what won't it do?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>It reactivates past clients, builds the file, packages the submission, and follows up — the chasing, collecting, and packaging. You keep every key decision: the lender choice, the package, the terms, and every client-facing message. <b>Nothing is ever sent without your approval</b>, every send is logged, portal submissions are prepared for you to send, and texting is queued, not live.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">What does it cost, and can I cancel?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>Founding Broker is <b>$149/mo locked</b> while your subscription stays active — the first 10 only. Standard Broker is $249/mo, and Shop is $299/mo for 3 seats. Billing is prepaid monthly through Stripe, never starts before your account is live, and there is <b>no lock-in contract — cancel any time</b>.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">How many deals can I run?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>Founding and Standard Brokers get <b>25 deal submissions a month</b>; Shop gets <b>75 a month</b> across its 3 seats. Every deal returns exactly 3 recommendations with the why and one lender unlock, logged. Submission quotas keep the matching honest.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">Is Lumina Capital a lender?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p><b>No.</b> Lumina Capital is a software platform for independent brokers. We are not a lender, funding company, or credit provider, and we do not make lending or funding decisions — lenders make their own decisions, and no funding outcome is guaranteed.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-q" aria-expanded="false">What are the founding seats?<span class="faq-ic"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="faq-a"><p>The first <b>10 Founding Brokers</b> lock $149/mo for as long as their subscription stays active — the full platform, 25 submissions a month, and the Luna Desk™ agent layer included. After the founding seats, the Standard Broker plan is $249/mo.</p></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- CLOSING -->
   <div class="closing">
     <div class="wrap reveal">
       <div class="big">Your next deal already has a <span class="gold">home.</span> Find it.</div>
       <p>Talk to Luna above, or take one of the Founding Broker seats while they're open.</p>
+      <div class="seats" aria-label="10 founding seats">
+        <div class="seat-dots" aria-hidden="true"><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span></div>
+        <p><b>10 founding seats</b> at $149/mo, locked.</p>
+      </div>
       <div class="cta-row">
         <a class="btn btn-gold" href="https://buy.stripe.com/eVqcN5bU67bz0qw9TKcs803">Become a Founding Broker</a>
         <a class="btn btn-outline" href="mailto:admin@getluminaai.com?subject=Lumina%20Capital%20question">Email Us</a>
@@ -608,6 +779,8 @@ footer li{margin-bottom:6px}
     </div>
   </div>
 </main>
+<button type="button" id="luna-dock" aria-label="Talk to Luna live — back to Luna"><span class="dock-dot" aria-hidden="true"></span>Talk to Luna live</button>
+
 
 <footer>
   <div class="wrap">
@@ -623,6 +796,7 @@ footer li{margin-bottom:6px}
     </ul>
     <p class="fine">Nothing on this page is legal or financial advice.</p>
     <p class="fine">© 2026 Lumina Capital · A NovaStar AI Solutions platform</p>
+    <a class="back-top" href="#top">↑ Back to top</a>
   </div>
 </footer>
 
@@ -739,6 +913,177 @@ footer li{margin-bottom:6px}
       else if (!raf) step();
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll progress */
+  var bar = document.getElementById("scroll-progress");
+  function progress(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", progress, {passive:true});
+  window.addEventListener("resize", progress); progress();
+
+  /* Luna dock: show only when Luna's widget is out of view */
+  var dock = document.getElementById("luna-dock");
+  var widget = document.getElementById("luna-capital-widget");
+  if (dock && widget) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ dock.classList.toggle("show", !e.isIntersecting); });
+      }, {threshold:.12}).observe(widget);
+    }
+    dock.addEventListener("click", function(){
+      widget.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+      var start = document.getElementById("llcap-start");
+      if (start) setTimeout(function(){ start.focus({preventScroll:true}); }, reduced ? 0 : 650);
+    });
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q"), panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    });
+  });
+
+  /* ---------- interactive deal demo (illustrative) ---------- */
+  var form = document.getElementById("demo-form");
+  if (!form) return;
+  var runBtn = document.getElementById("demo-run");
+  var statusEl = document.getElementById("demo-status");
+  var paramsEl = document.getElementById("demo-params");
+  var resultsEl = document.getElementById("demo-results");
+  var unlockEl = document.getElementById("demo-unlock");
+  var stepEls = {};
+  document.querySelectorAll("#demo-steps li").forEach(function(li){ stepEls[li.getAttribute("data-step")] = li; });
+
+  var TYPES = {
+    "Restaurant": ["Restaurant working-capital funder","Merchant cash advance provider","SBA lender"],
+    "Trucking": ["Equipment lender","Trucking working-capital funder","Factoring company"],
+    "Retail": ["Retail working-capital funder","Inventory lender","Merchant cash advance provider"],
+    "Construction": ["Construction working-capital funder","Equipment lender","Line-of-credit provider"],
+    "E-commerce": ["E-commerce revenue funder","Inventory lender","Working-capital funder"],
+    "Healthcare": ["Healthcare practice lender","Working-capital funder","Equipment lender"],
+    "Auto Repair": ["Auto-shop working-capital funder","Equipment lender","Merchant cash advance provider"],
+    "Salon/Spa": ["Salon working-capital funder","Merchant cash advance provider","Term-loan provider"]
+  };
+  var REGIONS = ["Southeast","Northeast","Midwest"];
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, reduced ? 0 : ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function setStep(name, state){ if (stepEls[name]) stepEls[name].className = state || ""; }
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function buildCards(sel){
+    var types = TYPES[sel.industry] || TYPES["Retail"];
+    return types.map(function(type, i){
+      var why = [
+        "Funds " + sel.industry.toLowerCase() + " deals like this one",
+        "Deal-size band covers " + sel.amount,
+        "Credit grades served include " + sel.credit.toLowerCase(),
+        "Time-in-business profile fits " + sel.time.toLowerCase(),
+        "HQ region: " + REGIONS[i]
+      ];
+      return '<article class="match-card" data-card="' + i + '">' +
+        '<div class="mc-rank">Recommendation ' + (i+1) + ' of 3</div>' +
+        '<h4>' + esc(type) + '</h4>' +
+        '<ul>' + why.map(function(w){ return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" +
+        '<p class="match-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identity released when you select this lender — logged.</span></p>' +
+        '<button type="button" class="match-select" aria-pressed="false" data-select="' + i + '">Select this lender</button>' +
+        "</article>";
+    }).join("");
+  }
+
+  function wireSelect(sel){
+    resultsEl.querySelectorAll("[data-select]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var idx = btn.getAttribute("data-select");
+        resultsEl.querySelectorAll(".match-card").forEach(function(card){
+          var on = card.getAttribute("data-card") === idx;
+          card.classList.toggle("selected", on);
+          var b = card.querySelector(".match-select");
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.textContent = on ? "Selected — identity unlocked in-platform" : "Select this lender";
+        });
+        var type = (TYPES[sel.industry] || [])[idx] || "lender";
+        unlockEl.innerHTML = "<b>That's the unlock.</b> Inside Lumina Capital, selecting this " + esc(type.toLowerCase()) +
+          " releases that one lender's identity and public contact route — for this deal only, and logged. The other two stay anonymous. " +
+          "Luna Desk™ then builds the submission package for your approval, and the deal tracks to Funded:" +
+          '<span class="pipe-mini"><span class="on">Submitted</span><i>→</i><span>In Review</span><i>→</i><span>Term Sheet</span><i>→</i><span>Funded</span></span>';
+        unlockEl.classList.add("show");
+      });
+    });
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    clearTimers();
+    var sel = {
+      industry: document.getElementById("demo-industry").value,
+      amount: document.getElementById("demo-amount").value,
+      time: document.getElementById("demo-time").value,
+      credit: document.getElementById("demo-credit").value
+    };
+    runBtn.disabled = true;
+    runBtn.textContent = "Running the match…";
+    resultsEl.innerHTML = "";
+    unlockEl.className = "demo-unlock"; unlockEl.innerHTML = "";
+    paramsEl.innerHTML = "";
+    ["upload","extract","scan","match"].forEach(function(n){ setStep(n, ""); });
+
+    statusEl.textContent = "Uploading the deal file…";
+    setStep("upload", "active");
+    later(function(){
+      setStep("upload", "done"); setStep("extract", "active");
+      statusEl.textContent = "AI Underwriting is extracting the parameters — you confirm them.";
+      [sel.industry, sel.amount, sel.time + " in business", sel.credit + " credit"].forEach(function(label, i){
+        later(function(){
+          var chip = document.createElement("span");
+          chip.textContent = label;
+          paramsEl.appendChild(chip);
+          requestAnimationFrame(function(){ chip.classList.add("in"); });
+        }, 260 * (i + 1));
+      });
+    }, 750);
+    later(function(){
+      setStep("extract", "done"); setStep("scan", "active");
+      if (reduced) { statusEl.textContent = "Scanning 695 active lender records across 31 categories…"; return; }
+      var n = 0, target = 695, t0 = null;
+      function frame(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 1300, 1);
+        n = Math.round(target * (1 - Math.pow(1 - p, 2)));
+        statusEl.innerHTML = 'Scanning <span class="scan-n">' + n + "</span> of 695 active lender records across 31 categories…";
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }, 2100);
+    later(function(){
+      setStep("scan", "done"); setStep("match", "active");
+      statusEl.textContent = "Exactly 3 recommendations — each with the why. Names stay anonymous.";
+      resultsEl.innerHTML = buildCards(sel);
+      wireSelect(sel);
+      resultsEl.querySelectorAll(".match-card").forEach(function(card, i){
+        later(function(){ card.classList.add("in"); }, 240 * i);
+      });
+    }, 3650);
+    later(function(){
+      setStep("match", "done");
+      statusEl.textContent = "Pick the lender to pursue — one identity unlocks, logged. (Illustrative demo.)";
+      runBtn.disabled = false;
+      runBtn.textContent = "Run the match again →";
+    }, 4500);
+  });
 })();
 </script>
 </body>
